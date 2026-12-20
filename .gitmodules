@@ -1,0 +1,3 @@
+[submodule "omega-stack"]
+	path = omega-stack
+	url = https://github.com/calvinvette/omega-stack.git
