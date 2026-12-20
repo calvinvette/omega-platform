@@ -1,3 +1,21 @@
 [submodule "omega-stack"]
 	path = omega-stack
 	url = https://github.com/calvinvette/omega-stack.git
+[submodule "omega-core"]
+	path = omega-core
+	url = https://github.com/calvinvette/omega-core.git
+[submodule "omega-hostui"]
+	path = omega-hostui
+	url = https://github.com/calvinvette/omega-hostui.git
+[submodule "omega-cli"]
+	path = omega-cli
+	url = https://github.com/calvinvette/omega-cli.git
+[submodule "omega-factory"]
+	path = omega-factory
+	url = https://github.com/calvinvette/omega-factory.git
+[submodule "omega-court-research"]
+	path = omega-court-research
+	url = https://github.com/calvinvette/omega-court-research.git
+[submodule "omega-message-analysis"]
+	path = omega-message-analysis
+	url = https://github.com/calvinvette/omega-message-analysis.git
