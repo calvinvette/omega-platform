@@ -1,6 +1,6 @@
 # Operating the integrated Omega development environment
 
-This guide describes the local integration preview. For a fresh public clone, start with the [published baseline](../../releases/README.md). Its seven pinned projects, token-based trial and compatibility checks remain reproducible independently. The Identity module, Factory integration and TLS commands below require the matching development checkouts. No production credentials or deployment state ship with either version.
+Use the eight revisions pinned in the [development release](../../releases/README.md). For a new installation follow [deployment](../DEPLOYMENT.md) first. The connected deployment uses Keycloak. The isolated registration trial runs with disposable tokens. Supply private configuration and certificates on the host.
 
 ## Which service should I open?
 
@@ -42,7 +42,7 @@ HostUI and Factory use separate browser clients, authorization codes with PKCE a
 
 ## Keep analysis and development separate
 
-Stack owns the analysis data plane. Factory owns the development toolchain. Each runs its own MLflow 3.18 or newer and PostgreSQL storage. Use the tracking URI, database, artifacts and agent memory for the correct environment. Never silently switch Factory clients to Stack if a service is down. Identity has a third, dedicated database. Back up each database and its corresponding persistent volumes as a set.
+Stack owns the analysis data plane. Factory owns the development toolchain. Each runs its own MLflow 3.19.0 and PostgreSQL storage. Use the tracking URI, database, artifacts and agent memory for the correct environment. Never silently switch Factory clients to Stack if a service is down. Identity has a third, dedicated database. Back up each database and its corresponding persistent volumes as a set.
 
 Factory connects a GitLab revision to a Jenkins verification job. Review the build and evidence in Nexus, the Plane work item, the MLflow run and the Argo CD application state. Deployment remains a separate operator decision. Keep production inputs and credentials out of the demonstration project.
 
@@ -90,4 +90,4 @@ Before reopening access, verify the following on each intended network.
 - Open Factory Access in the same browser and inspect all six checks. Verify viewer restrictions, cross-application token rejection and session revocation. Only trigger a verification build when a new CI run is intended.
 - Compare volumes and active container names with the pre-restart inventory. Investigate missing storage before initializing or migrating anything.
 
-See [container contribution rules](../../AGENTS.md) when adding services or ports.
+See the [TLS relay runbook](../../deploy/tls/README.md) for certificate preflight and Kubernetes routes. Follow the [container contribution rules](../../AGENTS.md) when adding services or ports.

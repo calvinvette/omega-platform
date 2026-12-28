@@ -1,0 +1,9 @@
+FROM docker.io/library/golang:1.26-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
+WORKDIR /src
+COPY go.mod main.go main_test.go ./
+ENV CGO_ENABLED=0
+RUN go test ./... && go build -trimpath -ldflags='-s -w' -o /omega-tls .
+
+FROM scratch
+COPY --from=build /omega-tls /omega-tls
+ENTRYPOINT ["/omega-tls"]

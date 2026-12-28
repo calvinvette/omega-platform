@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant C as Components
+    participant P as Platform
+    participant V as Clean checkout
+    participant CI as Hosted checks
+    participant R as Reviewer
+    C->>C: Test, render diagrams and review staged files
+    C->>C: Publish all component commits
+    P->>C: Confirm remote revisions
+    P->>P: Pin gitlinks, package and rollback together
+    P->>V: Clone recursively with full parent history
+    V->>V: Audit pins, descriptor and prior approvals
+    V->>V: Exercise disposable registration and restart
+    P->>CI: Push checkpoint and request integration run
+    CI->>CI: Release, Identity and TLS checks
+    par Browser matrix
+        CI->>CI: Chromium and WebKit interoperability
+    and Container tests
+        CI->>CI: Build images and verify durable state
+    end
+    CI-->>R: Results for the exact commit
+    Note over P,R: Publication leaves merge and deployment decisions open

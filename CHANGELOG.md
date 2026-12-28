@@ -1,0 +1,20 @@
+# Platform changelog
+
+## 2026.12-dev.2 · development checkpoint · 2026-12-28
+
+### Added
+
+- [Omega Identity](docs/specs/omega-identity.md) as the eighth public submodule, with the Platform MIT license and copyright. HostUI, Stack and Factory Access share Keycloak sign-in and enforce separate permissions. Development includes three local provider profiles and a private test mailbox.
+- External TLS for published Podman web and data protocols, a containerized HostUI preview, certificate renewal checks and a private [Kubernetes route renderer](deploy/tls/README.md).
+- A six-tool Factory verification workflow with a human deployment decision. Stack and Factory have independent MLflow 3.19.0 services, Skill registries, nested tool traces and opt-in agent memory.
+- A [code atlas](docs/CODE_ATLAS.md) for every repository, with deployment instructions, endpoint references, test plans and rendered diagrams. The Platform workflow now checks Identity configuration and the TLS relay alongside the registered solution.
+
+### Changed
+
+- The [compatibility manifest](releases/compatibility.json) pins eight components. Recovery checks preserve the prior registered package approval and identify the submodule added since the previous release.
+- A connected Stack requires its configured OIDC login for human users. The isolated registration trial retains disposable credentials. Linked accounts keep one issuer and UUID for permissions and saved state.
+- Factory restricts access to its optional Kubernetes relay and correlates queued verification with a newer build of the requested revision. Password recovery requires a fresh sign-in with the enrolled authenticator.
+
+## 2026.12-dev.1 · initial development baseline
+
+Paired HostUI and its reusable components with the approved Stack pipeline solution. Added registration and lease checks, readiness execution, persistent views, Kafka-backed trial notifications, browser interoperability and disposable integration tests.

@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant H as HostUI
+    participant K as Keycloak
+    participant B as Linked provider
+    participant S as Stack gateway
+    participant F as Factory Access
+    H->>K: Start authorization code flow with PKCE
+    opt Federated sign-in
+        K->>B: Authenticate the external identity
+        B-->>K: Provider identity
+    end
+    K->>K: Resolve account and enforce required actions and OTP
+    K-->>H: Code for exact HostUI callback
+    H->>K: Redeem with verifier
+    K-->>H: Token for Stack
+    H->>S: Request data with that token
+    S->>S: Check audience, session, roles and owner
+    S-->>H: Authorized view
+    F->>K: Start separate PKCE flow in the same browser
+    K-->>F: Reuse session and issue a Factory code
+    F->>K: Redeem with Factory verifier
+    K-->>F: Token for Factory, same issuer and UUID
+    F->>F: Check Factory role on each protected action
+    Note over S,F: Each API checks<br/>its own audience

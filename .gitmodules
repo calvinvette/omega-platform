@@ -19,3 +19,6 @@
 [submodule "omega-message-analysis"]
 	path = omega-message-analysis
 	url = https://github.com/calvinvette/omega-message-analysis.git
+[submodule "omega-identity"]
+	path = omega-identity
+	url = https://github.com/calvinvette/omega-identity.git

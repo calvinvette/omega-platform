@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant O as Operator
+    participant P as TLS manager
+    participant I as Identity edge
+    participant T as Project relays
+    participant B as Private backends
+    O->>P: Preview renewed chain and private key
+    P->>P: Discover loopback routes and validate chain
+    P->>T: Check pair offline, launch temporary listeners
+    P->>T: Verify hostname and leaf on loopback
+    P->>T: Remove preview containers
+    O->>I: Reload Identity certificate mounts
+    O->>P: Reload with original interface selection
+    P->>T: Replace relays with read-only file mounts
+    P->>T: Verify each published address and port
+    O->>I: Check issuer discovery and application redirects
+    O->>T: Run trusted web and data clients
+    T->>B: Forward application traffic over private routes
+    B-->>T: Application response
+    T-->>O: Validate the response through the relay

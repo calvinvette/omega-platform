@@ -1,18 +1,19 @@
 {
   "schemaVersion": 1,
-  "release": "2026.12-dev.1",
+  "release": "2026.12-dev.2",
   "channel": "development",
   "node": "26.15.1",
   "protocolMajor": 1,
   "migrationLevels": {"hostuiState": 1, "stackPostgres": 0},
   "gitlinks": {
-    "omega-cli": "a7b60c0548eab8ae393e1d81ffd1db688971b6e1",
-    "omega-core": "ae0ddd7f9cdd7d431febbf0a9879efae9f85566d",
-    "omega-court-research": "50b3e29d40bb8f549602d361a78d6a7944b6a2ba",
-    "omega-factory": "d550a0e3b962aa108c606a4bf47f621f4b611443",
-    "omega-hostui": "0256df9325a4399bfc21165956223ad39cffc74c",
-    "omega-message-analysis": "e24089636fe7bf23f0463cadfb88aa09f4a98237",
-    "omega-stack": "ce99c9287cd48a53e71d7b4552bb58c03106ddc6"
+    "omega-cli": "95f0ebface5bc40a87a0319706178838cb332679",
+    "omega-core": "d016fbfbbdb4e403d4c6ad83b97870b818648975",
+    "omega-court-research": "813d0fd721f483f5791ef47c1155b80e276fcb22",
+    "omega-factory": "8371f7a2011a205e092a150cfbba66b5bc03aefe",
+    "omega-hostui": "cfb5fbd0b3a37be9ce4d9876c457e346542532cb",
+    "omega-identity": "037e0433a177283c3c6169b1566099c11b1c2553",
+    "omega-message-analysis": "5dfb484ddc810553e2eed3c9bb286847de749775",
+    "omega-stack": "9def80840ed9b15eed023ea94fd92511f1fe1cca"
   },
   "packages": [
     {
@@ -25,9 +26,24 @@
     }
   ],
   "rollback": {
-    "platform": "0d6992c01501886b402a446b8627d73ac8d759f0",
-    "omega-hostui": "4893cbe6006cc2f91d4ec8523c8305e98d3f1b0a",
-    "omega-stack": "64a7f0a850ff9e2dabf571715570c59a15af71a4",
-    "packages": []
+    "platform": "b54fdaa78f00bca504973c0c2f63010dd87ea7a6",
+    "packages": [
+      {
+        "id": "omega-stack",
+        "api": 1,
+        "action": "pipeline.readiness",
+        "version": "1.0.0",
+        "digest": "sha256:88399e34e4c249997887d8e2af0509c36a90ff19162c7ae88b409ec73c34b747",
+        "approved": true
+      }
+    ],
+    "omega-cli": "a7b60c0548eab8ae393e1d81ffd1db688971b6e1",
+    "omega-core": "ae0ddd7f9cdd7d431febbf0a9879efae9f85566d",
+    "omega-court-research": "50b3e29d40bb8f549602d361a78d6a7944b6a2ba",
+    "omega-factory": "d550a0e3b962aa108c606a4bf47f621f4b611443",
+    "omega-hostui": "0256df9325a4399bfc21165956223ad39cffc74c",
+    "omega-message-analysis": "e24089636fe7bf23f0463cadfb88aa09f4a98237",
+    "omega-stack": "ce99c9287cd48a53e71d7b4552bb58c03106ddc6",
+    "removeGitlinks": ["omega-identity"]
   }
 }

@@ -1,0 +1,17 @@
+flowchart LR
+    root[omega-platform]:::root --> release[Release and configuration]:::group
+    root --> check[Integration checks]:::group
+    root --> net[External TLS]:::group
+    root --> repos[Eight gitlinks]:::group
+    release --> pins[.gitmodules<br/>releases/compatibility.json]:::file
+    release --> scripts[releases/verify.py<br/>releases/configure.py]:::file
+    check --> tests[tests/acceptance<br/>integration.yml]:::file
+    net --> relay[deploy/tls/main.go<br/>and Containerfile]:::file
+    net --> edges[manage.py · Podman<br/>kubernetes.py · private routes]:::file
+    repos --> active[HostUI · Stack<br/>Identity · Factory]:::live
+    repos -. design .-> planned[Core · CLI<br/>Court Research · Message Analysis]:::plan
+    classDef root fill:#12324a,stroke:#12324a,color:#fff
+    classDef group fill:#e0f1ff,stroke:#28618c,color:#0a3155
+    classDef file fill:#f6f8fb,stroke:#708396,color:#172e45
+    classDef live fill:#def6ed,stroke:#2a7a63,color:#104b3b
+    classDef plan fill:#fff4dc,stroke:#975f12,color:#5d3906,stroke-dasharray:5 3

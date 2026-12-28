@@ -1,4 +1,11 @@
-# Working on Omega Platform containers
+# Working on Omega Platform
+
+## Checkpoint a recursive workspace
+
+- Preserve unrelated files and private deployment state. Give detached submodule work a branch before publishing. Publish each component first, check its remote revision, then stage the parent gitlinks and `releases/compatibility.json` together. Record prior approvals and any submodules absent from the rollback target.
+- Verify a fresh full-history recursive clone with `python3 -B releases/verify.py` and the [test plan](docs/TESTING_PLAN.md). Check the staged documentation links, Mermaid sources and matching PNGs. Exercise images from a restrictive checkout so non-root containers can read the packaged code without loosening permissions on secrets.
+
+## Working on Omega Platform containers
 
 - Run platform services in containers. Preserve each project's engine, data volumes and private service network. Stack can use a Podman machine while Factory and Identity use native rootless Podman. Check the selected engine before changing a running installation.
 - Require TLS for every externally published protocol. Keep plaintext listeners on loopback or the private service network. Preserve service DNS, existing credentials and internal clients. Never expose a second plaintext port as a workaround.

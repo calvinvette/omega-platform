@@ -18,6 +18,14 @@ jobs:
           submodules: recursive
       - run: python3 -B releases/verify.py
       - run: python3 -B -m unittest discover -s tests/acceptance -v
+      - name: Verify Identity configuration and project isolation
+        run: make -C omega-identity test
+      - name: Check the TLS relay, routes and deployment manifests
+        working-directory: deploy/tls
+        run: |
+          python3 -B -m unittest discover -s . -v
+          go test -race ./...
+          go vet ./...
       - name: Validate the Stack with disposable configuration
         working-directory: omega-stack
         run: |
