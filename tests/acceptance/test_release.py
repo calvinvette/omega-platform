@@ -72,6 +72,23 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(mismatch=mismatch), patch.object(verify, 'git', changed), self.assertRaises(ValueError):
                 verify.audit(self.release)
 
+    def test_rollback_restores_approved_packages_and_removes_only_added_pins(self):
+        previous = 'b54fdaa78f00bca504973c0c2f63010dd87ea7a6'
+        pins = verify.pins(previous)
+        updated = {**pins, 'omega-stack': 'a' * 40, 'omega-identity': 'b' * 40}
+        target = verify.rollback_target(previous, updated)
+        self.assertEqual(target, {'platform': previous, 'omega-stack': pins['omega-stack'],
+                                  'removeGitlinks': ['omega-identity'], 'packages': self.release['packages']})
+        with self.assertRaises(ValueError):
+            verify.rollback_target(previous, pins)
+
+    def test_rollback_rejects_an_invented_package_or_removed_pin(self):
+        for field, value in [('packages', [{'approved': True}]), ('removeGitlinks', ['omega-stack'])]:
+            release = copy.deepcopy(self.release)
+            release['rollback'][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'Rollback pins'):
+                verify.audit(release)
+
     def test_rollback_must_be_a_prior_platform_commit(self):
         release = copy.deepcopy(self.release)
         release['rollback']['platform'] = '0' * 40
