@@ -87,17 +87,24 @@ def run(engine):
             'HOSTUI_RUNTIME_TOKEN': tokens['runtime'], 'HOSTUI_RENEW_SECONDS': '2',
         })
         Gateway(gateway(), tokens, release['packages'][0]).exercise(replace)
-        # Consume one real lifecycle record independently of the browser and the SQLite outbox.
+        # New topics in this isolated broker start empty. Read both without committing offsets.
         cli('exec', prefix + '-web', 'python3', '-c', '''
 from kafka import KafkaConsumer
 import json
-consumer = KafkaConsumer('omega.lifecycle.v1', bootstrap_servers='kafka:29092', group_id=None,
-                         enable_auto_commit=False, auto_offset_reset='earliest', consumer_timeout_ms=15000)
-with_event = json.loads(next(consumer).value)
-assert with_event['eventId'] and with_event['sequence'] >= 1
-consumer.close()
+def first(topic):
+    consumer = KafkaConsumer(topic, bootstrap_servers='kafka:29092', group_id=None,
+                             enable_auto_commit=False, auto_offset_reset='earliest', consumer_timeout_ms=15000)
+    try:
+        return json.loads(next(consumer).value)
+    finally:
+        consumer.close()
+lifecycle = first('omega.lifecycle.v1')
+assert lifecycle['eventId'] and lifecycle['sequence'] == 1 and lifecycle['type'] == 'solution.loaded'
+alert = first('omega.notifications.v1')
+assert alert['type'] == 'pipeline.issue' and alert['incidentId'] == 'ev-45'
+assert set(alert) == {'schemaVersion', 'eventId', 'type', 'workspaceId', 'incidentId', 'attempt'}
 ''')
-        print('Kafka lifecycle consumption passed', flush=True)
+        print('Independent Kafka lifecycle and notification consumption passed', flush=True)
 
 
 if __name__ == '__main__':

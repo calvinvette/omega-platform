@@ -52,10 +52,16 @@ class Gateway:
 
     def registered(self):
         assert b'<html' in eventually('gateway assets', lambda: self.call('/', None))
-        snapshot = eventually('approved registration', lambda: self.call(DISCOVERY)['entries'])
-        assert snapshot == [self.entry]
+        def active_after(revision):
+            snapshot = self.call(DISCOVERY)
+            if snapshot['entries'] == [self.entry] and snapshot['revision'] > revision:
+                return snapshot['revision']
+            return None
+
+        first = eventually('approved registration', lambda: active_after(0))
+        current = eventually('new heartbeat', lambda: active_after(first))
         assert self.call(EXECUTE) == {'status': 'ok'}
-        print('Registration and authorized pipeline execution passed', flush=True)
+        print(f'Registration renewed ({first} -> {current}) and authorized execution passed', flush=True)
 
     def permissions(self):
         viewer = self.call(DISCOVERY, 'viewer')
@@ -86,7 +92,9 @@ class Gateway:
             shared = self.call(path + '/share', data={'version': saved['version'], 'shared': True})
             link = VIEWS + '/' + shared['link']
             assert self.call(link, 'viewer')['references'] == FIXTURE['analyst']['allowed']
-            self.call(INBOX, data={'enabled': True})
+            before = self.call(INBOX, data={'enabled': True})
+            if before['entries'] or before['pending']:
+                raise RuntimeError('Cannot prove a fresh R1 delivery with an existing receipt or pending event')
             for _ in range(2):
                 self.call(INBOX, data={'replay': 'ev-45'})
             entries = eventually('Kafka notification', lambda: self.call(INBOX)['entries'])

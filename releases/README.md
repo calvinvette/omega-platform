@@ -4,7 +4,7 @@ The [compatibility manifest](compatibility.json) records the seven submodule com
 
 ## Reproduce the checks
 
-Use a full-history recursive clone, Python 3.12, Node 26.15.1 and a container engine. Start at the parent root. Keep the component checkouts at the published pins. The audit checks tracked changes, the Git index, the checked-out revisions, the prior parent and explicit approval.
+Use a full-history recursive clone, Python 3.12, Node 26.15.1 and a container engine. Start at the parent root. Keep the component checkouts at the published pins. The audit checks the committed manifest and pins, the Git index, the checked-out revisions, local component changes, the prior parent and explicit approval. Use a clean recursive clone for release images so ignored local files cannot affect the build.
 
 ```sh
 python3 -B releases/verify.py
@@ -35,14 +35,14 @@ python3 -B -m releases.configure --approve sha256:88399e34e4c249997887d8e2af0509
 cd omega-stack
 ./scripts/config-manager status
 podman compose config --quiet
-make docker-build SERVICES="web pipeline" CONTAINER_ENGINE=podman
+HOSTUI_SOURCE="$PWD/../omega-hostui" make docker-build SERVICES="web pipeline" CONTAINER_ENGINE=podman
 podman compose run --rm --no-deps kafka-init
 podman compose up -d --no-build --no-deps --force-recreate pipeline web
 ```
 
 Provisioning creates missing credentials in the owner-only `.env` and keeps existing values. An incompatible approval or reused credential stops setup. Use a private editor to open the file. Keep `HOSTUI_RUNTIME_TOKEN` confined to the two services. The web client accepts `HOSTUI_STACK_TOKEN` for the operator or `HOSTUI_VIEWER_TOKEN` for read-only access. Use loopback, a secure tunnel or trusted TLS for authenticated access. Keep credentials out of URLs, issue reports, build logs and browser storage.
 
-Open `http://127.0.0.1:3000/` and choose **Solutions**. Connect as the operator, wait for discovery and select **Check pipeline**. Expect **Pipeline ready**. In **Pipeline monitor** opt into alerts and replay the fictional R1 alert twice. Expect one received item. Save a view, restart only `web`, reconnect and verify the view and inbox. The viewer must have no pipeline action or error details. The standalone Vite preview on port 5184 is independent of this installation.
+Open `http://127.0.0.1:3000/` and choose **Solutions**. Connect as the operator, wait for discovery and select **Check pipeline**. Expect **Pipeline ready**. In **Pipeline monitor** opt into alerts and replay the fictional R1 alert twice. Expect one received item. An earlier receipt survives opt-out, so a repeat replay verifies deduplication only. Use the disposable test for fresh delivery evidence. Save a view, restart only `web`, reconnect and verify the view and inbox. The viewer must have no pipeline action or error details. The standalone Vite preview on port 5184 is independent of this installation.
 
 ## Recovery and later releases
 
