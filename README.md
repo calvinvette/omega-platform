@@ -2,7 +2,7 @@
 
 Omega is an open-source project for reviewing documents, data and related events. The first two solutions let an analyst trace a court search back to its source records or review communications on a synchronized timeline. Each ships independently. When both are installed, a permission-checked link can open related records in the other solution.
 
-**Project status** · Specifications and build plans are ready for review. Omega Stack already provides development infrastructure. The applications, shared services and integrated release described here are planned.
+**Project status** · The [first development baseline](releases/README.md) pairs HostUI with the registered Stack pipeline. It includes a browser workspace, reusable components, saved views and a Kafka-backed trial inbox. The court and message workflows use synthetic fixtures. Core, CLI, Factory and the two independent domain solutions remain in planning.
 
 ## Start here
 

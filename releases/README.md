@@ -1,0 +1,51 @@
+# HostUI development baseline
+
+The [compatibility manifest](compatibility.json) records the seven submodule commits for this parent, the Node version used for checks, the supported protocol major and the only approved solution package. The package digest covers the canonical UTF-8 JSON descriptor returned by the pipeline. Git revisions identify the implementation and web code. Container tags alone do not identify a release. State level 1 is the initial gateway SQLite schema. PostgreSQL level 0 means this release adds no schema migration to the existing Stack database.
+
+## Reproduce the checks
+
+Use a full-history recursive clone, Python 3.12, Node 26.15.1 and a container engine. Start at the parent root. Keep the component checkouts at the published pins. The audit checks the committed manifest and pins, the Git index, the checked-out revisions, local component changes, the prior parent and explicit approval. Use a clean recursive clone for release images so ignored local files cannot affect the build.
+
+```sh
+python3 -B releases/verify.py
+python3 -B -m unittest discover -s tests/acceptance -v
+python3 -B tests/acceptance/containers.py --engine podman
+```
+
+For Docker with BuildKit use `--engine docker`. The container test builds the PostgreSQL, pipeline and web images and runs them alongside Kafka on a unique network. It generates test credentials, publishes only the web service on a random loopback port and removes its own resources. It exercises digest rejection, role boundaries, PostGIS, lease registration, execution, Kafka delivery, duplicate replay, view persistence across gateway replacement and link revocation. It never reads the development `.env`.
+
+```sh
+cd omega-hostui
+npm ci
+npm run typecheck --workspace @omega/hostui-components
+npm test
+npm exec -- playwright install --with-deps chromium webkit
+STACK_INTEROP=1 npm run test:e2e -- --browser=chromium --workers=2
+STACK_INTEROP=1 npm run test:e2e -- --browser=webkit --workers=2
+```
+
+The browser tests start both Stack handlers with synthetic peers and a deterministic readiness probe. GitHub Actions runs the browser and container checks separately after the release audit. Each component also runs its own build on pull requests. No hosted workflow has deployment credentials or a merge step.
+
+## Activate an existing development Stack
+
+Back up the private `omega-stack/.env`, record the running web and pipeline image IDs and retain local rollback tags before rebuilding. The existing PostgreSQL and Kafka services must be healthy. For a new installation initialize the Stack according to its [instructions](../omega-stack/README.md) first. Review the exact digest and the [Stack operating notes](../omega-stack/deploy/HOSTUI.md) before approving it. Run from the parent root with the same engine and Compose project as the existing installation.
+
+```sh
+python3 -B -m releases.configure --approve sha256:88399e34e4c249997887d8e2af0509c36a90ff19162c7ae88b409ec73c34b747
+cd omega-stack
+./scripts/config-manager status
+podman compose config --quiet
+HOSTUI_SOURCE="$PWD/../omega-hostui" make docker-build SERVICES="web pipeline" CONTAINER_ENGINE=podman
+podman compose run --rm --no-deps kafka-init
+podman compose up -d --no-build --no-deps --force-recreate pipeline web
+```
+
+Provisioning creates missing credentials in the owner-only `.env` and keeps existing values. An incompatible approval or reused credential stops setup. Use a private editor to open the file. Keep `HOSTUI_RUNTIME_TOKEN` confined to the two services. The web client accepts `HOSTUI_STACK_TOKEN` for the operator or `HOSTUI_VIEWER_TOKEN` for read-only access. Use loopback, a secure tunnel or trusted TLS for authenticated access. Keep credentials out of URLs, issue reports, build logs and browser storage.
+
+Open `http://127.0.0.1:3000/` and choose **Solutions**. Connect as the operator, wait for discovery and select **Check pipeline**. Expect **Pipeline ready**. In **Pipeline monitor** opt into alerts and replay the fictional R1 alert twice. Expect one received item. An earlier receipt survives opt-out, so a repeat replay verifies deduplication only. Use the disposable test for fresh delivery evidence. Save a view, restart only `web`, reconnect and verify the view and inbox. The viewer must have no pipeline action or error details. The standalone Vite preview on port 5184 is independent of this installation.
+
+## Recovery and later releases
+
+The rollback block identifies the preceding parent and the component pins it restores. That parent has no approved Stack solution. Before changing code or state, preserve the `hostui-state` volume and a consistent SQLite backup. To restore the previous local application, restore the saved private configuration and the two retained image tags, then recreate only `pipeline` and `web` with `--no-deps --no-build`. Verify the previous readiness response. Keep existing Kafka topics and data volumes. Roll back schema changes separately after reviewing their compatibility.
+
+For a subsequent activation, including a return to a prior registered package, use a higher `HOSTUI_GENERATION`. Review new package bytes and credentials independently. Publish component commits, update the pins and manifest together, and require review and the paired checks before a human authorizes merge. This baseline covers development with fictional data. Production identity, multi-workspace policy, production notification channels and native store releases are separate work.
