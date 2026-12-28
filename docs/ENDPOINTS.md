@@ -31,7 +31,7 @@ Registration, renewals and unloads use private machine credentials. Never send t
 
 ## Factory Access
 
-`omega-factory/deploy/identity/server.py` handles the following routes on the private service behind port 8445. Use the Factory audience. See [Factory endpoints](https://github.com/calvinvette/omega-factory/blob/8371f7a2011a205e092a150cfbba66b5bc03aefe/docs/ENDPOINTS.md) for native maintenance interfaces.
+`omega-factory/deploy/identity/server.py` handles the following routes on the private service behind port 8445. Use the Factory audience. See [Factory endpoints](https://github.com/calvinvette/omega-factory/blob/54e088b1f13487fced3a28fe970f6c52312ab445/docs/ENDPOINTS.md) for native maintenance interfaces.
 
 | Request | Access and result |
 | --- | --- |
