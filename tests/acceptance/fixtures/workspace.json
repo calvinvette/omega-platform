@@ -1,0 +1,15 @@
+{
+  "organization": "synthetic-omega",
+  "workspaces": {"W1": "demo", "W2": "denied"},
+  "operators": {"O1": "operator", "O2": "viewer"},
+  "analyst": {"id": "A", "role": "viewer", "allowed": ["M01", "M02"], "denied": ["M04"]},
+  "view": {
+    "name": "Baseline probe",
+    "kind": "Email",
+    "columns": ["title", "at"],
+    "query": "synthetic",
+    "sorts": [{"field": "at", "desc": true}],
+    "size": 5,
+    "page": 0
+  }
+}
