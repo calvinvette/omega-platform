@@ -11,6 +11,8 @@ A single Keycloak realm owns human identity and role assignments in a dedicated 
 
 ## Deployment and acceptance
 
-Run in rootless Podman behind HTTPS. Publish only the intended web interfaces. Keep bootstrap credentials, client secrets, mail, keys and database storage private. The development installation uses separate test issuers for the three social services and a local mail sink. Production settings must disable test access, use verified SMTP and require real provider credentials. Keep the new submodule and all branches local.
+Run in rootless Podman behind HTTPS. Publish only the intended web interfaces. Keep bootstrap credentials, client secrets, mail, keys and database storage private. The development installation uses separate test issuers for the three social services and a local mail sink. Production settings must disable test access, use verified SMTP and require real provider credentials. The preview uses a local submodule. Publish a compatible set of component commits and a reviewed parent manifest before making it a release dependency.
+
+See the [Platform operations guide](../operations/platform.md) for the project role matrix, certificate rules and container restart checks.
 
 Exercise positive and negative paths in containers and a browser. Check mail verification, enrollment, local and broker sign-in, collision handling, linking, grants, audience isolation, expiry or revocation, sign-out, restart persistence and existing service health. Keep the Stack and Factory data services independent. Allow both projects to operate with Identity disabled.
