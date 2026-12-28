@@ -48,6 +48,30 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify.validate({**self.release, key: replacement}, self.pins)
 
+    def test_protocol_and_migration_levels_require_json_integers(self):
+        for change in ({'protocolMajor': True}, {'schemaVersion': True}, {'schemaVersion': 1.0},
+                       {'migrationLevels': {'hostuiState': True, 'stackPostgres': False}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify.validate({**self.release, **change}, self.pins)
+
+    def test_build_override_cannot_substitute_another_client(self):
+        with patch.dict(os.environ, HOSTUI_SOURCE='../another-ui'), self.assertRaises(ValueError):
+            verify.audit(self.release)
+
+    def test_working_manifest_and_index_must_match_committed_release(self):
+        actual = verify.git
+        for mismatch in ('gitlink', 'manifest', 'untracked'):
+            def changed(*args, cwd=verify.ROOT):
+                if mismatch == 'gitlink' and args == ('ls-tree', 'HEAD'):
+                    return actual(*args).replace(self.pins['omega-hostui'], 'a' * 40)
+                if mismatch == 'manifest' and args[0] == 'diff' and 'releases/compatibility.json' in args:
+                    return 'releases/compatibility.json'
+                if mismatch == 'untracked' and args[0] == 'status' and cwd.name == 'omega-hostui':
+                    return '' if '--untracked-files=no' in args else '?? src/local.ts'
+                return actual(*args, cwd=cwd)
+            with self.subTest(mismatch=mismatch), patch.object(verify, 'git', changed), self.assertRaises(ValueError):
+                verify.audit(self.release)
+
     def test_rollback_must_be_a_prior_platform_commit(self):
         release = copy.deepcopy(self.release)
         release['rollback']['platform'] = '0' * 40

@@ -37,6 +37,15 @@ class ConfigTests(unittest.TestCase):
             configure.provision(self.path, 'sha256:' + '0' * 64)
         self.assertTrue(before == self.path.read_bytes())
 
+    def test_invalid_lease_schedule_and_generation_do_not_install(self):
+        initial = self.path.read_text()
+        for name, value in [('GENERATION', '0'), ('RENEW_SECONDS', '30'), ('LEASE_SECONDS', '5')]:
+            candidate = initial + f'\nHOSTUI_{name}={value}\n'
+            self.path.write_text(candidate)
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                configure.provision(self.path, self.digest)
+            self.assertTrue(self.path.read_text() == candidate)
+
     def test_reused_credentials_are_rejected_without_replacing_them(self):
         configure.provision(self.path, self.digest)
         values, _ = configure.parse(self.path)

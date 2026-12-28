@@ -1,6 +1,7 @@
 """Audit a recursive Omega development checkout before building or activating it."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -29,9 +30,10 @@ def pins(revision=None):
 
 
 def validate(release, expected):
-    if (release.get('schemaVersion') != 1 or release.get('channel') != 'development'
-            or release.get('node') != '26.15.1' or release.get('protocolMajor') != 1
-            or release.get('migrationLevels') != {'hostuiState': 1, 'stackPostgres': 0}):
+    supported = {'schemaVersion': 1, 'channel': 'development', 'node': '26.15.1', 'protocolMajor': 1,
+                 'migrationLevels': {'hostuiState': 1, 'stackPostgres': 0}}
+    actual = {key: release.get(key) for key in supported}
+    if json.dumps(actual, sort_keys=True) != json.dumps(supported, sort_keys=True):
         raise ValueError('Unsupported development runtime, protocol or migration level')
     if not {'omega-hostui', 'omega-stack'} <= expected.keys() or release.get('gitlinks') != expected:
         raise ValueError('Release revisions do not match the submodule pins')
@@ -45,8 +47,17 @@ def validate(release, expected):
     return digest
 
 
+def check_source(env):
+    source = env.get('HOSTUI_SOURCE') or '../omega-hostui'
+    if (ROOT / 'omega-stack' / source).resolve() != ROOT / 'omega-hostui':
+        raise ValueError('Use the audited sibling omega-hostui for a release build')
+
+
 def audit(release):
-    expected = pins()
+    expected = pins('HEAD')
+    if expected != pins() or git('diff', '--name-only', 'HEAD', '--', '.gitmodules', 'releases/compatibility.json'):
+        raise ValueError('Release manifest and submodule pins must match the committed parent')
+    check_source(os.environ)
     digest = validate(release, expected)
     rollback = release['rollback']
     previous = rollback['platform']
@@ -62,8 +73,8 @@ def audit(release):
         path = ROOT / name
         if not (path / '.git').exists() or git('rev-parse', 'HEAD', cwd=path) != revision:
             raise ValueError(f'{name} is missing or at a different revision. Update submodules recursively')
-        if git('status', '--porcelain', '--untracked-files=no', cwd=path):
-            raise ValueError(f'{name} has modified tracked files')
+        if git('status', '--porcelain', '--untracked-files=normal', cwd=path):
+            raise ValueError(f'{name} has local changes or untracked files')
     return digest
 
 

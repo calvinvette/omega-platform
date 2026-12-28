@@ -1,6 +1,7 @@
 """Provision the initial, explicitly approved HostUI development installation."""
 import argparse
 import os
+from pathlib import Path
 import re
 import runpy
 import secrets
@@ -28,6 +29,9 @@ def provision(path, approval):
     before = path.read_bytes()
     manager = runpy.run_path(str(MANAGER))
     values, comments = manager['parse_env'](path)
+    verify.check_source(values)
+    settings = runpy.run_path(str(STACK / 'deploy' / 'tools' / 'registry.py'))['registration_settings']
+    settings(values)
     if values.get('HOSTUI_STACK_DIGEST') not in (None, '', digest):
         raise ValueError('Existing package approval differs. Review the upgrade and generation separately')
     for key in TOKENS:
@@ -38,7 +42,7 @@ def provision(path, approval):
     content = manager['render_env'](manager['load_manifest'](), values, comments, example=False)
     # Keep the candidate private even when the caller has a permissive umask. Only install a valid file.
     with TemporaryDirectory(dir=path.parent, prefix='.env.') as tmp:
-        candidate = type(path)(tmp) / '.env'
+        candidate = Path(tmp) / '.env'
         candidate.touch(mode=0o600)
         candidate.write_text(content, encoding='utf-8')
         subprocess.run([sys.executable, MANAGER, 'status'], check=True, capture_output=True,
