@@ -53,6 +53,24 @@ def check_source(env):
         raise ValueError('Use the audited sibling omega-hostui for a release build')
 
 
+def rollback_target(previous, expected):
+    old = pins(previous)
+    changes = {name: sha for name, sha in old.items() if expected.get(name) != sha}
+    additions = sorted(expected.keys() - old.keys())
+    if not changes and not additions:
+        raise ValueError('Rollback pins must refer to a different baseline')
+    packages = []
+    path = 'releases/compatibility.json'
+    if git('ls-tree', previous, '--', path):
+        prior = json.loads(git('show', f'{previous}:{path}'))
+        validate(prior, old)
+        packages = prior['packages']
+    result = {'platform': previous, 'packages': packages, **changes}
+    if additions:
+        result['removeGitlinks'] = additions
+    return result
+
+
 def audit(release):
     expected = pins('HEAD')
     if expected != pins() or git('diff', '--name-only', 'HEAD', '--', '.gitmodules', 'releases/compatibility.json'):
@@ -65,9 +83,8 @@ def audit(release):
         ['git', 'merge-base', '--is-ancestor', previous, 'HEAD'], cwd=ROOT, stderr=subprocess.DEVNULL
     ).returncode:
         raise ValueError('Missing rollback ancestor. Use a full-history clone of the parent')
-    old = pins(previous)
-    changes = {name: sha for name, sha in old.items() if expected.get(name) != sha}
-    if not changes or rollback != {'platform': previous, 'packages': [], **changes}:
+    target = rollback_target(previous, expected)
+    if json.dumps(rollback, sort_keys=True) != json.dumps(target, sort_keys=True):
         raise ValueError('Rollback pins must restore the previous development baseline')
     for name, revision in expected.items():
         path = ROOT / name

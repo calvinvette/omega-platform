@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant P as Stack pipeline
+    participant G as Web gateway
+    participant D as Registry and inbox
+    participant U as HostUI
+    P->>G: Load with runtime credential and package digest
+    G->>D: Accept generation, event and lease
+    G-->>P: 202 after durable write
+    P->>G: Renew while the instance is active
+    U->>G: Discover permitted solutions
+    G->>P: Compare live descriptor with approved package
+    G-->>U: Authorized solution and actions
+    U->>G: Request pipeline.readiness
+    alt Operator, current lease and approved package
+        G->>P: Check database readiness
+        P-->>G: Result
+        G-->>U: Pipeline status
+    else Missing permission or invalid registration
+        G-->>U: Refuse execution
+    end
+    Note over G,U: Saved views and receipts belong to the signed-in subject

@@ -1,0 +1,29 @@
+flowchart TB
+    people([Browser · one trusted DNS name]):::entry
+    subgraph id[" "]
+      edge[Omega Identity · 8443]:::auth --> realm[Keycloak · Omega realm]:::auth
+      realm --> users[(Users, links, OTP and roles)]:::store
+    end
+    subgraph data[Stack · analysis]
+      ui[HostUI · 3000]:::app --> api[Stack web gateway]:::app
+      api --> state[(Views and inbox)]:::store
+      api --> pipeline[Pipeline solution]:::app
+      pipeline --> stack[(PostGIS)]:::store
+      api --> events[(Kafka)]:::store
+      labStack[(Stack MLflow)]:::store
+    end
+    subgraph dev[Factory · development]
+      portal[Factory Access · 8445]:::app --> tools[Six tool adapters]:::app
+      tools --> ci[GitLab · Jenkins · Nexus]:::app
+      tools --> ops[Argo CD · Plane]:::app
+      tools --> lab[(Factory MLflow and PostgreSQL)]:::store
+    end
+    people --> ui
+    people --> edge
+    people --> portal
+    api -. Stack audience .-> realm
+    portal -. Factory audience .-> realm
+    classDef entry fill:#12324a,stroke:#12324a,color:#fff
+    classDef auth fill:#efe9ff,stroke:#7354ae,color:#302158
+    classDef app fill:#e0f1ff,stroke:#28618c,color:#0a3155
+    classDef store fill:#def6ed,stroke:#2a7a63,color:#104b3b

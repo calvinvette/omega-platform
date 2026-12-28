@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant U as Factory Access
+    participant G as GitLab
+    participant J as Jenkins
+    participant E as Nexus, Plane, MLflow
+    participant A as Argo CD
+    alt GitLab delivery
+        G->>J: Deliver change to the trusted project
+    else Operator requests verification
+        U->>G: Resolve trusted revision
+        U->>J: Queue designated job for that revision
+        J-->>U: Queue receipt
+    end
+    J->>G: Check out the requested commit
+    J->>E: Record artifact, issue evidence and run
+    U->>G: Read project revision
+    U->>J: Match completed build and commit
+    U->>E: Compare artifact, issue and tracking evidence
+    U->>A: Read application comparison
+    alt All six agree
+        U->>U: Show verified revision
+    else Still pending or mismatched
+        U->>U: Report pending evidence or discrepancy
+    end
+    Note over U,A: Deployment requires a separate human decision
