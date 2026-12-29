@@ -1,6 +1,6 @@
 # Omega Platform code atlas
 
-Use this map to follow a change across the ten repositories in [2026.12-dev.4](../releases/compatibility.json). The parent selects compatible versions, exercises them together and supplies a shared TLS relay. The applications, data services and identity server live in their own repositories.
+Use this map to follow a change across the ten repositories in [2026.12-dev.5](../releases/compatibility.json). The parent selects compatible versions, exercises them together and supplies a shared TLS relay. The applications, data services and identity server live in their own repositories.
 
 [Developer quickstart](QUICKSTART-DEVELOPER.md) · [Deployment](DEPLOYMENT.md) · [Endpoint index](ENDPOINTS.md) · [Test plan](TESTING_PLAN.md) · [Operations](operations/platform.md)
 
@@ -10,16 +10,16 @@ The links open the component atlases at the exact commits in this checkpoint. In
 
 | Project atlas | What it owns | Status |
 | --- | --- | --- |
-| [HostUI](https://github.com/calvinvette/omega-hostui/blob/56f3eff00afdcd5a7d42926dd53628f1e4897244/docs/CODE_ATLAS.md) | Browser and Capacitor shell, reusable components, session, discovery and pipeline interaction | Running web app and optional preview |
-| [Stack](https://github.com/calvinvette/omega-stack/blob/024c3bf94b895fec2732f608c5f77afe0c3c9868/docs/CODE_ATLAS.md) | Web gateway, registered solution, views, inbox, data plane and analysis MLflow | Running |
-| [Identity](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/CODE_ATLAS.md) | Keycloak realm, broker links, two-factor sign-in, UUID grants, mail and HTTPS access | Real providers and SMTP verified, separate local fixtures available |
-| [Factory](https://github.com/calvinvette/omega-factory/blob/d1b52fe2b6a6c4e40ba64b641b848feb853c6831/docs/CODE_ATLAS.md) | GitLab, Jenkins, Nexus, Plane, Argo CD, development MLflow and Factory Access | Running with manual deployment |
-| [DevContainer](https://github.com/calvinvette/omega-devcontainer/blob/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee/docs/CODE_ATLAS.md) | Pinned toolchain, per-project volume, editor configuration, agent launchers and consumer generator | Available in all checkouts |
-| [LLM Router](https://github.com/calvinvette/omega-llm-router/blob/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40/docs/CODE_ATLAS.md) | Alias policy, token introspection, key lifecycle, per-UUID limits and inference streaming | Optional deployment, cloud off by default |
-| [Core](https://github.com/calvinvette/omega-core/blob/c226d921de2d203fa1fef881900b4a13c8364a5d/docs/CODE_ATLAS.md) | Shared policy, discovery and notification contracts | Design |
-| [CLI](https://github.com/calvinvette/omega-cli/blob/b19625e911eadfda71fcbb819bd87cbfa57d1d8e/docs/CODE_ATLAS.md) | Command surface and watch console | Design |
-| [Court Research](https://github.com/calvinvette/omega-court-research/blob/87eadd34b435c8ac6ea94b5d5614ca5fcc960c09/docs/CODE_ATLAS.md) | Search coverage, source records and case review | Design |
-| [Message Analysis](https://github.com/calvinvette/omega-message-analysis/blob/2928b3e0fa303eacfac8f3cc162c57853a61ef20/docs/CODE_ATLAS.md) | Conversation timeline and authorized links | Design |
+| [HostUI](https://github.com/calvinvette/omega-hostui/blob/0c60c819e0c46605e29669fb2c45766b30172809/docs/CODE_ATLAS.md) | Browser and Capacitor shell, reusable components, session, discovery and pipeline interaction | Running web app and optional preview |
+| [Stack](https://github.com/calvinvette/omega-stack/blob/3371fb952fd7c27f69ae3b73cde4ab105cf9911b/docs/CODE_ATLAS.md) | Web gateway, registered solution, views, inbox, data plane and analysis MLflow | Running |
+| [Identity](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/CODE_ATLAS.md) | Keycloak realm, broker links, two-factor sign-in, UUID grants, mail and HTTPS access | Real providers and SMTP verified, separate local fixtures available |
+| [Factory](https://github.com/calvinvette/omega-factory/blob/8a6464d4107ab0b6f0295937ba9b5e074ec0b5a3/docs/CODE_ATLAS.md) | GitLab, Jenkins, Nexus, Plane, Argo CD, development MLflow and Factory Access | Running with manual deployment |
+| [DevContainer](https://github.com/calvinvette/omega-devcontainer/blob/e955738ce2f5fa21df2b38bc9f498fbb68c29e6e/docs/CODE_ATLAS.md) | Pinned toolchain, Gortex, Hindsight Local Memory, editor configuration, agent launchers and consumer generator | Available in all checkouts |
+| [LLM Router](https://github.com/calvinvette/omega-llm-router/blob/160ccb375dfd42f7eaf65f7930e5a4aceb986d3b/docs/CODE_ATLAS.md) | Alias policy, token introspection, key lifecycle, per-UUID limits and inference streaming | Optional deployment, cloud off by default |
+| [Core](https://github.com/calvinvette/omega-core/blob/def48a52902e03719690a75670af730aa2416671/docs/CODE_ATLAS.md) | Shared policy, discovery and notification contracts | Design |
+| [CLI](https://github.com/calvinvette/omega-cli/blob/a2da8df9c2628836aa0ad0b6a076b529c67de7df/docs/CODE_ATLAS.md) | Command surface and watch console | Design |
+| [Court Research](https://github.com/calvinvette/omega-court-research/blob/917a11a2baa9f7908a8b4575a9f841bb41afa054/docs/CODE_ATLAS.md) | Search coverage, source records and case review | Design |
+| [Message Analysis](https://github.com/calvinvette/omega-message-analysis/blob/beb5d9894f611e2b20c5e36198ca77906570fa4d/docs/CODE_ATLAS.md) | Conversation timeline and authorized links | Design |
 
 HostUI includes synthetic examples of the two domain workflows. The implemented registration and notification trial runs in Stack. The [master specification](specs/spec-omega-platform/SPEC.md) and [build plan](superpowers/plans/2026-12-20-omega-platform.md) describe the broader target.
 
@@ -58,7 +58,7 @@ With device login, the developer approves a public client in a browser. The rout
 
 ## Sign in across applications
 
-The browser completes separate authorization code flows with PKCE. Keycloak can reuse its session. A provider link requires authenticated proof. Matching email addresses alone never establish ownership. Stack stores views and inbox records by subject, independently of the role that permits the action. Use the [Identity installation guide](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/INSTALLATION.md) to configure issuers and mail. Follow the [restore procedure](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/BACKUP-RESTORE.md) to recover the realm and [test plan](TESTING_PLAN.md#connected-installation) to verify access.
+The browser completes separate authorization code flows with PKCE. Keycloak can reuse its session. A provider link requires authenticated proof. Matching email addresses alone never establish ownership. Stack stores views and inbox records by subject, independently of the role that permits the action. Use the [Identity installation guide](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/INSTALLATION.md) to configure issuers and mail. Follow the [restore procedure](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/BACKUP-RESTORE.md) to recover the realm and [test plan](TESTING_PLAN.md#connected-installation) to verify access.
 
 ![One user session with separate tokens and permissions](diagrams/identity.png)
 

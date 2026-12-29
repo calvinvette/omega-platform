@@ -2,7 +2,7 @@
 
 ## Completed
 
-- [2026.12-dev.4](releases/compatibility.json) pins [ten projects](docs/CODE_ATLAS.md) including the shared DevContainer and model router. Rollback restores the eight previous pins and preserves the Stack approval.
+- [2026.12-dev.5](releases/compatibility.json) pins [ten projects](docs/CODE_ATLAS.md). All development definitions include [Gortex and Hindsight Local Memory](DEVELOPER_QUICKSTART.md#use-gortex-and-hindsight-local-memory). Rollback restores the ten `2026.12-dev.4` pins and preserves the Stack approval.
 - The [developer workspace](DEVELOPER_QUICKSTART.md) passed local ARM64 and hosted amd64 builds. Both editors attached Pyright. Each consumer matched the pinned generator. Per-project settings survived a Dev Container CLI rebuild.
 - Copilot CLI, Codex, Claude Code, OpenCode and Pi reached a local 35B model through the gateway at a configured 32,768-token context. A 22,036-token request and a synthetic function call passed. The temporary model server was stopped after testing.
 - A disposable Keycloak realm passed the device grant, scoped UUID authorization, session renewal, logout and role removal. A private HTTPS fixture verified opt-in cloud routing without a paid provider.
