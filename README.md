@@ -2,7 +2,7 @@
 
 Omega is an open-source workspace for reviewing documents, data and related events. The first two planned solutions let analysts trace a court search back to its source records and review communications on a synchronized timeline. HostUI demonstrates those workflows with synthetic fixtures.
 
-The [2026.12-dev.2 checkpoint](releases/README.md) connects HostUI to the registered Stack pipeline. It includes reusable components, saved views and a Kafka-backed inbox. Keycloak provides one account across HostUI, Stack and Factory Access. Factory runs its own CI/CD tools, MLflow and PostgreSQL. The [operations guide](docs/operations/platform.md) covers roles, ports, external certificates and restarts.
+The [2026.12-dev.3 checkpoint](releases/README.md) connects HostUI to the registered Stack pipeline. It includes reusable components, saved views and a Kafka-backed inbox. Keycloak provides one account across HostUI, Stack and Factory Access. The [Identity installation guide](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md) covers local testing, Google, GitHub, LinkedIn and SMTP. Factory runs its own CI/CD tools, MLflow and PostgreSQL. The [operations guide](docs/operations/platform.md) covers roles, ports, external certificates and restarts.
 
 [Developer quickstart](docs/QUICKSTART-DEVELOPER.md) · [Code atlas and eight project maps](docs/CODE_ATLAS.md) · [Deployment](docs/DEPLOYMENT.md) · [Endpoints](docs/ENDPOINTS.md) · [Testing](docs/TESTING_PLAN.md) · [Progress](PROGRESS.md) · [Changelog](CHANGELOG.md)
 

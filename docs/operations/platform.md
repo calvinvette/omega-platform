@@ -20,7 +20,8 @@ The Identity edge also serves port 8444. It redirects to the configured Stack TL
 1. Register with an email address or choose a provider. The development installation uses three isolated test providers and a local mailbox. Use synthetic identities. Production requires real Google, GitHub and LinkedIn applications, authenticated SMTP and a separate deployment.
 2. Verify the email address, enroll a time-based code with Google Authenticator or a compatible app and finish the prompts. An operator can read development mail through the authenticated mailbox on `127.0.0.1:8025` on the server. Keep the mailbox and Keycloak administration on loopback.
 3. Open **Account security → Linked accounts** while signed in and authenticate to each additional provider. A matching email alone cannot merge accounts. All linked sign-ins keep the same issuer and UUID. The [Identity specification](../specs/omega-identity.md) defines this ownership boundary.
-4. Have an operator confirm the UUID and grant the minimum project roles. Sign in again after a role change. A new account starts without project access.
+4. Sign out of Omega and sign back in with each linked provider separately. At the Omega **One-time code** prompt, the primary email identifies the shared account. Use its Omega authenticator code, even if the provider has already requested its own second factor.
+5. Have an operator confirm the same UUID after each login and grant the minimum project roles. Sign in again after a role change. A new account starts without project access.
 
 | Realm role | Authorized work |
 | --- | --- |
@@ -29,11 +30,17 @@ The Identity edge also serves port 8444. It redirects to the configured Stack TL
 | `factory-viewer` | Read the six checks for the Factory demonstration project |
 | `factory-operator` | Read checks and request a verification build for the current trusted revision |
 
-Run role administration from `omega-identity` on the deployment host. Use the UUID returned by `make users` for `USER_ID`.
+Run role administration from `omega-identity` on the deployment host. Select the intended private settings file first. For a production installation following the [runbook](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md), use `export OMEGA_IDENTITY_CONFIG="$HOME/.config/omega-identity-production/settings.json"` in a dedicated shell. Confirm the mode, host and project before making changes. Keep the output of `make users` private.
 
 ```sh
 make users
-python3 -B -m deploy.accounts show "$USER_ID"
+read -r -p 'Verified primary Omega UUID? ' USER_ID
+python3 -B -m deploy.accounts show "${USER_ID:?A verified UUID is required}"
+```
+
+Review the linked providers and existing grants. The following examples grant viewer access to both applications and then revoke the Factory viewer grant. Run only the intended action.
+
+```sh
 python3 -B -m deploy.accounts grant "$USER_ID" stack-viewer factory-viewer
 python3 -B -m deploy.accounts revoke "$USER_ID" factory-viewer
 ```

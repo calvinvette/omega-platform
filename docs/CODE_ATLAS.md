@@ -1,6 +1,6 @@
 # Omega Platform code atlas
 
-Use this map to follow a change across the eight repositories in [2026.12-dev.2](../releases/compatibility.json). The parent selects compatible versions, exercises them together and supplies a shared TLS relay. The applications, data services and identity server live in their own repositories.
+Use this map to follow a change across the eight repositories in [2026.12-dev.3](../releases/compatibility.json). The parent selects compatible versions, exercises them together and supplies a shared TLS relay. The applications, data services and identity server live in their own repositories.
 
 [Developer quickstart](QUICKSTART-DEVELOPER.md) · [Deployment](DEPLOYMENT.md) · [Endpoint index](ENDPOINTS.md) · [Test plan](TESTING_PLAN.md) · [Operations](operations/platform.md)
 
@@ -12,7 +12,7 @@ The links open the component atlases at the exact commits in this checkpoint. In
 | --- | --- | --- |
 | [HostUI](https://github.com/calvinvette/omega-hostui/blob/cfb5fbd0b3a37be9ce4d9876c457e346542532cb/docs/CODE_ATLAS.md) | Browser and Capacitor shell, reusable components, session, discovery and pipeline interaction | Running web app and optional preview |
 | [Stack](https://github.com/calvinvette/omega-stack/blob/9def80840ed9b15eed023ea94fd92511f1fe1cca/docs/CODE_ATLAS.md) | Web gateway, registered solution, views, inbox, data plane and analysis MLflow | Running |
-| [Identity](https://github.com/calvinvette/omega-identity/blob/037e0433a177283c3c6169b1566099c11b1c2553/docs/CODE_ATLAS.md) | Keycloak realm, broker links, two-factor sign-in, UUID grants, test mail and HTTPS access | Running with local providers |
+| [Identity](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/CODE_ATLAS.md) | Keycloak realm, broker links, two-factor sign-in, UUID grants, mail and HTTPS access | Real providers and SMTP verified, separate local fixtures available |
 | [Factory](https://github.com/calvinvette/omega-factory/blob/54e088b1f13487fced3a28fe970f6c52312ab445/docs/CODE_ATLAS.md) | GitLab, Jenkins, Nexus, Plane, Argo CD, development MLflow and Factory Access | Running with manual deployment |
 | [Core](https://github.com/calvinvette/omega-core/blob/d016fbfbbdb4e403d4c6ad83b97870b818648975/docs/CODE_ATLAS.md) | Shared policy, discovery and notification contracts | Design |
 | [CLI](https://github.com/calvinvette/omega-cli/blob/95f0ebface5bc40a87a0319706178838cb332679/docs/CODE_ATLAS.md) | Command surface and watch console | Design |
@@ -46,7 +46,7 @@ Start at HTTPS port 3000 to exercise the solution. Port 8443 manages the user's 
 
 ## Sign in across applications
 
-The browser completes separate authorization code flows with PKCE. Keycloak can reuse its session. A provider link requires authenticated proof. Matching email addresses alone never establish ownership. Stack stores views and inbox records by subject, independently of the role that permits the action. Follow the [Identity plan](superpowers/plans/2026-12-28-omega-identity.md) for recovery and test coverage.
+The browser completes separate authorization code flows with PKCE. Keycloak can reuse its session. A provider link requires authenticated proof. Matching email addresses alone never establish ownership. Stack stores views and inbox records by subject, independently of the role that permits the action. Use the [Identity installation guide](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md) to configure issuers and mail. Follow the [restore procedure](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/BACKUP-RESTORE.md) to recover the realm and [test plan](TESTING_PLAN.md#connected-installation) to verify access.
 
 ![One user session with separate tokens and permissions](diagrams/identity.png)
 

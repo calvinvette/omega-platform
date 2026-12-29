@@ -27,6 +27,8 @@ Replace the example name throughout. Use native Linux Podman with `pasta`, a com
 
 ## Start Identity
 
+The commands below create a development realm with local Google, GitHub and LinkedIn test providers and Mailpit. For real accounts, use the [Identity installation runbook](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md) instead. It covers external certificates, provider callbacks, Gmail SMTP and application connections. `make init` creates development settings even when the directory name contains `production`.
+
 ```sh
 make -C omega-identity init HOST="$TLS_HOST"
 ```
@@ -38,7 +40,7 @@ make -C omega-identity up
 curl --fail --silent --show-error "https://${TLS_HOST}:8443/realms/omega/.well-known/openid-configuration" >/dev/null
 ```
 
-The development realm uses local test issuers for Google, GitHub and LinkedIn and captures mail in Mailpit. Keep the test deployment separate from the [production profile](https://github.com/calvinvette/omega-identity/blob/037e0433a177283c3c6169b1566099c11b1c2553/docs/DEPLOYMENT.md#prepare-production-separately). A different public issuer changes the identity key. Review migration before switching names.
+Keep production and development databases, credentials and volumes separate. A different public issuer changes the identity key. Review migration and take a [verified backup](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/BACKUP-RESTORE.md) before changing an existing realm.
 
 ## Prepare the two applications privately
 

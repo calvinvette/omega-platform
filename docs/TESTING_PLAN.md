@@ -64,6 +64,10 @@ make acceptance PYTHON=.venv/bin/python
 - Save a view and subscribe to a trial alert. After a [planned restart](operations/platform.md#renew-certificates-and-restart-safely), reconnect via another linked provider, find the view and confirm a single inbox receipt. A second operator must not see private state. Compare active names and persistent volumes. Remove only test data created for the run.
 - Use `make -C omega-stack verify-sharing`, `make -C omega-stack verify-agents` and `make -C omega-factory verify-agents` with the respective project environments. Check signed downloads and separate Skill registries, nested tool-call traces, opt-in memory and deletion. Follow the component test guides for prerequisites.
 
+### Real providers and mail
+
+Use the [Identity verification procedure](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/TESTING_PLAN.md) on a separately configured deployment. Keep the fixture suite above on the development realm. Have the account owner link each provider from the authenticated profile, then sign out and sign back in with each one. Confirm a successful session on the same issuer and UUID. Verify that the Omega authenticator still applies and that each application honors its own grants. Test email verification and password recovery with an authorized mailbox. Keep credentials, links, codes and user identifiers out of test reports.
+
 ## Transport checks
 
 Run `python3 -B deploy/tls/manage.py verify --host "$TLS_HOST"` with the same project, engine and address options used for publication. Verify the Identity issuer, redirect and portal on 8443–8445 separately. Test every intended interface using the certificate DNS name. Reject plaintext and confirm the leaf, expiry and trust chain.

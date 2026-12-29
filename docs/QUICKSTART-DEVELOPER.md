@@ -45,7 +45,7 @@ Use `--engine docker` for Docker with BuildKit. The test generates private crede
 ## Choose a change
 
 - For a component change, create a branch inside that repository from the pinned commit. The [code atlas](CODE_ATLAS.md) maps owners and cross-project flows. Each submodule has its own developer guide in `docs/QUICKSTART-DEVELOPER.md`.
-- To test real accounts, use [deployment](DEPLOYMENT.md) and [operations](operations/platform.md). A local pilot uses synthetic identities and local test mail. Production credentials have no place in a checkout.
+- Use [development deployment](DEPLOYMENT.md) for synthetic users and local mail. For real accounts, follow the [Identity installation runbook](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md) and [role guide](operations/platform.md#create-one-identity-and-grant-access). Keep credentials outside the checkout.
 - Before publication, run the relevant component checks. Update the component atlas, release pins and rollback evidence. Review the [checkpoint rules](../AGENTS.md).
 
 If a build cannot find the web sources, check that `omega-hostui` and `omega-stack` are siblings at the recorded revisions. If the gateway reports no actions, inspect the role, lease, generation and package digest. If TLS verification fails, check the certificate name, system trust, DNS and the selected host address. Avoid bypassing certificate checks.

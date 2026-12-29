@@ -1,4 +1,4 @@
-# Platform development release 2026.12-dev.2
+# Platform development release 2026.12-dev.3
 
 The [compatibility manifest](compatibility.json) records the eight submodule commits for this parent, the Node version used for checks, the supported protocol major and the only approved solution package. The package digest covers the canonical UTF-8 JSON descriptor returned by the pipeline. Git revisions identify the implementation and web code. Container tags alone do not identify a release. State level 1 is the initial gateway SQLite schema. PostgreSQL level 0 means this release adds no schema migration to the existing Stack database.
 
@@ -8,6 +8,7 @@ Use a full-history recursive clone, Python 3.12, Node 26.15.1 and a container en
 
 ```sh
 python3 -B releases/verify.py
+make -C omega-identity test
 python3 -B -m unittest discover -s tests/acceptance -v
 python3 -B tests/acceptance/containers.py --engine podman
 ```
@@ -48,6 +49,10 @@ For a standalone trial on the default loopback port, open `http://127.0.0.1:3000
 
 ## Recovery and later releases
 
-The rollback block identifies the preceding parent and the component pins it restores. Parent `b54fdaa` approved the same Stack descriptor. It predates the Identity gitlink. Use a separate recursive checkout of the full `rollback.platform` revision to recover its exact seven pins and approvals. The `removeGitlinks` list describes differences in Git membership. Preserve the Identity database, credentials and volumes. Keep the old Stack isolated until its access policy and listeners have been reviewed. Before changing code or state, preserve the `hostui-state` volume and a consistent SQLite backup. For a standalone two-service rollback, restore the saved private configuration and the two retained image tags, then recreate only `pipeline` and `web` with `--no-deps --no-build`. Verify the previous readiness response. For a connected rollback also restore the matching client configuration, gateway routes and certificates. Recheck grants, sign-in and UUID ownership before reopening access. Keep existing Kafka topics and data volumes. Roll back schema changes separately after reviewing their compatibility.
+The rollback block points to parent `40a28d7` (2026.12-dev.2). Only Identity changed. A separate recursive checkout of `rollback.platform` restores Identity `037e043` with the same seven other pins and Stack package approval. Run the release audit there before switching any service.
 
-For a subsequent activation, including a return to a prior registered package, use a higher `HOSTUI_GENERATION`. Review new package bytes and credentials independently. Publish component commits, update the pins and manifest together, and require review and the paired checks before a human authorizes merge. This baseline covers development with fictional data. Production identity, multi-workspace policy, production notification channels and native store releases are separate work.
+A Git rollback leaves Keycloak users, provider settings and grants in the database. Take a [verified backup](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/BACKUP-RESTORE.md) before changing the realm. The prior reconciler lacks the LinkedIn signing key URL. Check the broker configuration before applying it to a live realm. Keep signature validation enabled and test sign-in with the linked account after recovery.
+
+Before changing code or state, preserve the `hostui-state` volume and a consistent SQLite backup. For a standalone two-service rollback, restore the saved private configuration and the two retained image tags, then recreate only `pipeline` and `web` with `--no-deps --no-build`. Verify the previous readiness response. For a connected rollback also restore the matching client configuration, gateway routes and certificates. Recheck grants, sign-in and UUID ownership before reopening access. Keep existing Kafka topics and data volumes. Roll back schema changes separately after reviewing their compatibility.
+
+For a subsequent activation, including a return to a prior registered package, use a higher `HOSTUI_GENERATION`. Review new package bytes and credentials independently. Publish component commits, update the pins and manifest together, and require review and the paired checks before a human authorizes merge. This baseline covers development with fictional data. Real provider and SMTP setup is a separate [Identity installation](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md). Multi-workspace policy, production notification channels and native store releases remain separate work.

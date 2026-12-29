@@ -1,5 +1,11 @@
 # Platform changelog
 
+## 2026.12-dev.3 · Identity checkpoint · 2026-12-29
+
+- Updated [Identity](https://github.com/calvinvette/omega-identity/commit/534345c518aed988dc94b40afabad33170b2b408) to supply LinkedIn's public signing key URL while retaining signature validation.
+- Added [installation](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md) and [backup and restore](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/BACKUP-RESTORE.md) runbooks. Clarified how to link providers and verify grants on the same Omega account.
+- Recorded the previous Identity pin in the [rollback manifest](releases/compatibility.json). All seven other pins, the Stack solution approval and migration levels are unchanged.
+
 ## 2026.12-dev.2 · development checkpoint · 2026-12-28
 
 ### Added

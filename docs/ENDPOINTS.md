@@ -4,7 +4,7 @@ Use the certificate DNS name for every public connection. The parent [TLS relay]
 
 ## Identity and profile
 
-The Identity Caddy edge routes HTTPS on port 8443 to Keycloak. Use the issuer `https://<fqdn>:8443/realms/omega`. Browser clients use the advertised endpoints with their registered redirects and PKCE. The issuer and subject identify the account. See [Identity endpoints](https://github.com/calvinvette/omega-identity/blob/037e0433a177283c3c6169b1566099c11b1c2553/docs/ENDPOINTS.md).
+The Identity Caddy edge routes HTTPS on port 8443 to Keycloak. Use the issuer `https://<fqdn>:8443/realms/omega`. Browser clients use the advertised endpoints with their registered redirects and PKCE. The issuer and subject identify the account. See [Identity endpoints](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/ENDPOINTS.md).
 
 | Request | Access and result |
 | --- | --- |
