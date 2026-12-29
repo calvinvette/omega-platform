@@ -42,7 +42,21 @@ STACK_INTEROP=1 npm run test:e2e -- --browser=chromium --workers=2
 STACK_INTEROP=1 npm run test:e2e -- --browser=webkit --workers=2
 ```
 
-These checks cover synthetic browser fixtures and real Stack HTTP handlers with controlled dependencies. They do not use a production identity. The [HostUI plan](https://github.com/calvinvette/omega-hostui/blob/cfb5fbd0b3a37be9ce4d9876c457e346542532cb/docs/TESTING_PLAN.md) also covers Capacitor sync. A store release or physical device pass is separate.
+These checks cover synthetic browser fixtures and real Stack HTTP handlers with controlled dependencies. They do not use a production identity. The [HostUI plan](https://github.com/calvinvette/omega-hostui/blob/56f3eff00afdcd5a7d42926dd53628f1e4897244/docs/TESTING_PLAN.md) also covers Capacitor sync. A store release or physical device pass is separate.
+
+## Development environment and model routing
+
+Use a recursive checkout with Node 26, Python 3.13 through uv and a Linux container engine. The [development workflow](../.github/workflows/development.yml) builds a standalone consumer from the published source, compares the generated definitions and runs a real device sign-in with disposable credentials. It exercises the five installed CLIs with external networking disabled and synthetic model replies.
+
+```sh
+python3 -B tests/acceptance/test_devcontainer.py -v
+make -C omega-devcontainer install quality
+make -C omega-llm-router install quality
+make -C omega-devcontainer docker-build smoke
+make -C omega-llm-router docker-build smoke
+```
+
+See [agent verification](https://github.com/calvinvette/omega-devcontainer/blob/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee/docs/TESTING_PLAN.md) for cross-project streaming tests and [Identity acceptance](https://github.com/calvinvette/omega-llm-router/blob/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40/docs/TESTING_PLAN.md) for the browser and temporary realm. Verify default denial, local role access, refresh, sign-out and denial after role removal. Use a separate private HTTPS fixture for cloud checks. A live model or a production account is unnecessary for CI.
 
 ## Connected installation
 
@@ -66,7 +80,7 @@ make acceptance PYTHON=.venv/bin/python
 
 ### Real providers and mail
 
-Use the [Identity verification procedure](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/TESTING_PLAN.md) on a separately configured deployment. Keep the fixture suite above on the development realm. Have the account owner link each provider from the authenticated profile, then sign out and sign back in with each one. Confirm a successful session on the same issuer and UUID. Verify that the Omega authenticator still applies and that each application honors its own grants. Test email verification and password recovery with an authorized mailbox. Keep credentials, links, codes and user identifiers out of test reports.
+Use the [Identity verification procedure](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/TESTING_PLAN.md) on a separately configured deployment. Keep the fixture suite above on the development realm. Have the account owner link each provider from the authenticated profile, then sign out and sign back in with each one. Confirm a successful session on the same issuer and UUID. Verify that the Omega authenticator still applies and that each application honors its own grants. Test email verification and password recovery with an authorized mailbox. Keep credentials, links, codes and user identifiers out of test reports.
 
 ## Transport checks
 

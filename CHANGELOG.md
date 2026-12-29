@@ -1,5 +1,12 @@
 # Platform changelog
 
+## 2026.12-dev.4 · Developer environment · 2026-12-29
+
+- Added [Omega DevContainer](https://github.com/calvinvette/omega-devcontainer/tree/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee) and [Omega LLM Router](https://github.com/calvinvette/omega-llm-router/tree/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40). The Platform and all ten projects include a development definition.
+- Added a [DevContainer quickstart](DEVELOPER_QUICKSTART.md), Node 26, Python 3.13 with uv, editor and tmux support and routed Copilot, Codex, Claude Code, OpenCode and Pi sessions.
+- Added optional Identity device login, separate local and cloud model grants, service keys, persistent UUID budgets and external TLS support for the gateway. Cloud access defaults off.
+- Added consumer drift, disposable sign-in and isolated agent checks. Release recovery returns to the previous eight pins and retains the approved Stack package.
+
 ## 2026.12-dev.3 · Identity checkpoint · 2026-12-29
 
 - Updated [Identity](https://github.com/calvinvette/omega-identity/commit/534345c518aed988dc94b40afabad33170b2b408) to supply LinkedIn's public signing key URL while retaining signature validation.

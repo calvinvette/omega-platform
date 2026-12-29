@@ -1,6 +1,15 @@
-# Platform development release 2026.12-dev.3
+# Platform development release 2026.12-dev.4
 
-The [compatibility manifest](compatibility.json) records the eight submodule commits for this parent, the Node version used for checks, the supported protocol major and the only approved solution package. The package digest covers the canonical UTF-8 JSON descriptor returned by the pipeline. Git revisions identify the implementation and web code. Container tags alone do not identify a release. State level 1 is the initial gateway SQLite schema. PostgreSQL level 0 means this release adds no schema migration to the existing Stack database.
+The [compatibility manifest](compatibility.json) records the ten submodule commits for this parent, the Node version used for checks, the supported protocol major and the only approved solution package. The package digest covers the canonical UTF-8 JSON descriptor returned by the pipeline. Git revisions identify the implementation and web code. Container tags alone do not identify a release. State level 1 is the initial gateway SQLite schema. PostgreSQL level 0 means this release adds no schema migration to the existing Stack database.
+
+## Review and integration order
+
+1. Merge the shared DevContainer first. Its pinned source is an input to the other development builds.
+2. Review Identity's optional device and introspection clients, followed by the LLM Router. The gateway can also use independently issued service keys.
+3. The CLI, Core, Court Research, Factory, HostUI, Message Analysis and Stack changes can merge in parallel once the shared build is available.
+4. Merge the Platform last, after checking all ten pins, the [development environment](../DEVELOPER_QUICKSTART.md) and the [integrated tests](../docs/TESTING_PLAN.md). Preserve the reviewed commits with merge commits. The rollback audit requires the previous Platform release in the branch history. If a component commit is rewritten, regenerate any affected consumer definitions and refresh the parent pins, documentation and release audit before merging.
+
+The model gateway is an optional, separately managed deployment. The existing Stack approval is unchanged. These source changes do not activate Identity clients, grant access, install secrets or opt into cloud routing.
 
 ## Reproduce the checks
 
@@ -49,10 +58,10 @@ For a standalone trial on the default loopback port, open `http://127.0.0.1:3000
 
 ## Recovery and later releases
 
-The rollback block points to parent `40a28d7` (2026.12-dev.2). Only Identity changed. A separate recursive checkout of `rollback.platform` restores Identity `037e043` with the same seven other pins and Stack package approval. Run the release audit there before switching any service.
+The rollback block points to parent `a0810e1` (2026.12-dev.3). A separate recursive checkout of `rollback.platform` restores the previous eight component pins and the same Stack package approval. `removeGitlinks` lists `omega-devcontainer` and `omega-llm-router`, which are absent from that checkout. Run the release audit there before switching any service. Preserve local workspace volumes and private settings independently.
 
-A Git rollback leaves Keycloak users, provider settings and grants in the database. Take a [verified backup](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/BACKUP-RESTORE.md) before changing the realm. The prior reconciler lacks the LinkedIn signing key URL. Check the broker configuration before applying it to a live realm. Keep signature validation enabled and test sign-in with the linked account after recovery.
+A Git rollback leaves Keycloak users, provider settings and grants in the database. Take a [verified backup](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/BACKUP-RESTORE.md) before changing the realm. The previous reconciler does not manage the new model clients. If the gateway was activated, stop it before rolling back, review grants and active sessions, disable the two model clients when decommissioning and revoke outstanding service keys separately. Preserve the gateway policy and consistent quota database. Verify sign-in and role isolation after recovery.
 
 Before changing code or state, preserve the `hostui-state` volume and a consistent SQLite backup. For a standalone two-service rollback, restore the saved private configuration and the two retained image tags, then recreate only `pipeline` and `web` with `--no-deps --no-build`. Verify the previous readiness response. For a connected rollback also restore the matching client configuration, gateway routes and certificates. Recheck grants, sign-in and UUID ownership before reopening access. Keep existing Kafka topics and data volumes. Roll back schema changes separately after reviewing their compatibility.
 
-For a subsequent activation, including a return to a prior registered package, use a higher `HOSTUI_GENERATION`. Review new package bytes and credentials independently. Publish component commits, update the pins and manifest together, and require review and the paired checks before a human authorizes merge. This baseline covers development with fictional data. Real provider and SMTP setup is a separate [Identity installation](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md). Multi-workspace policy, production notification channels and native store releases remain separate work.
+For a subsequent activation, including a return to a prior registered package, use a higher `HOSTUI_GENERATION`. Review new package bytes and credentials independently. Publish component commits, update the pins and manifest together, and require review and the paired checks before a human authorizes merge. This baseline covers development with fictional data. Real provider and SMTP setup is a separate [Identity installation](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/INSTALLATION.md). Multi-workspace policy, production notification channels and native store releases remain separate work.

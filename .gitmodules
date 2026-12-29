@@ -22,3 +22,9 @@
 [submodule "omega-identity"]
 	path = omega-identity
 	url = https://github.com/calvinvette/omega-identity.git
+[submodule "omega-devcontainer"]
+	path = omega-devcontainer
+	url = https://github.com/calvinvette/omega-devcontainer.git
+[submodule "omega-llm-router"]
+	path = omega-llm-router
+	url = https://github.com/calvinvette/omega-llm-router.git

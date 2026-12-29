@@ -15,6 +15,10 @@ Use the fully qualified name on the installation's certificate in place of `omeg
 
 The Identity edge also serves port 8444. It redirects to the configured Stack TLS port or proxies to the private Stack gateway on installations without a separate Stack edge. Use the registered HostUI origin for login. The standalone preview has no production sign-in callback.
 
+## Optional developer model access
+
+The [gateway](../DEPLOYMENT.md#optional-llm-router) is a separate service. Its own TLS listener uses port 8446 by default and is excluded from the standard Stack and Factory relay lifecycle. Keep its policy, external certificate paths, private credentials and persistent SQLite state with the deployment owner. Recreate it after certificate rotation. Grant `llm-local` to verified UUIDs only after approval. `llm-cloud` permits enabled cloud routes and requires separate approval. Neither role follows from a Stack or Factory operator grant. Revoke outstanding service keys independently when withdrawing access.
+
 ## Create one identity and grant access
 
 1. Register with an email address or choose a provider. The development installation uses three isolated test providers and a local mailbox. Use synthetic identities. Production requires real Google, GitHub and LinkedIn applications, authenticated SMTP and a separate deployment.
@@ -30,7 +34,7 @@ The Identity edge also serves port 8444. It redirects to the configured Stack TL
 | `factory-viewer` | Read the six checks for the Factory demonstration project |
 | `factory-operator` | Read checks and request a verification build for the current trusted revision |
 
-Run role administration from `omega-identity` on the deployment host. Select the intended private settings file first. For a production installation following the [runbook](https://github.com/calvinvette/omega-identity/blob/534345c518aed988dc94b40afabad33170b2b408/docs/INSTALLATION.md), use `export OMEGA_IDENTITY_CONFIG="$HOME/.config/omega-identity-production/settings.json"` in a dedicated shell. Confirm the mode, host and project before making changes. Keep the output of `make users` private.
+Run role administration from `omega-identity` on the deployment host. Select the intended private settings file first. For a production installation following the [runbook](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/INSTALLATION.md), use `export OMEGA_IDENTITY_CONFIG="$HOME/.config/omega-identity-production/settings.json"` in a dedicated shell. Confirm the mode, host and project before making changes. Keep the output of `make users` private.
 
 ```sh
 make users

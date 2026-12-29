@@ -2,9 +2,12 @@
 
 ## Completed
 
-- [2026.12-dev.3](releases/compatibility.json) updates Identity in the [eight-project baseline](docs/CODE_ATLAS.md). The previous parent and Identity pin are recorded for recovery. The Stack solution approval is unchanged.
+- [2026.12-dev.4](releases/compatibility.json) pins [ten projects](docs/CODE_ATLAS.md) including the shared DevContainer and model router. Rollback restores the eight previous pins and preserves the Stack approval.
+- The [developer workspace](DEVELOPER_QUICKSTART.md) passed local ARM64 and hosted amd64 builds. Both editors attached Pyright. Each consumer matched the pinned generator. Per-project settings survived a Dev Container CLI rebuild.
+- Copilot CLI, Codex, Claude Code, OpenCode and Pi reached a local 35B model through the gateway at a configured 32,768-token context. A 22,036-token request and a synthetic function call passed. The temporary model server was stopped after testing.
+- A disposable Keycloak realm passed the device grant, scoped UUID authorization, session renewal, logout and role removal. A private HTTPS fixture verified opt-in cloud routing without a paid provider.
 - The production Identity deployment passed Google, GitHub and LinkedIn sign-in on one linked UUID with an Omega authenticator. Verified email delivery and password recovery through Gmail SMTP, role isolation across HostUI, Stack and Factory Access, and an isolated restore of the database backup.
-- The registered Stack pipeline runs inside HostUI. A clean recursive checkout passed the release audit, 18 Platform acceptance tests and the disposable registration, PostgreSQL and Kafka test. The gateway preserved views and inbox state after replacement.
+- The registered Stack pipeline runs inside HostUI. With Node 26, the component type check, 22 unit tests and 25 browser tests each in Chromium and WebKit passed with the pinned Stack checkout. The previous eight-project checkpoint passed the release audit, 18 Platform acceptance tests and the disposable registration, PostgreSQL and Kafka test. The gateway preserved views and inbox state after replacement.
 - Keycloak supports local registration, email verification, authenticator codes, authenticated provider linking and UUID-based grants. Local Google, GitHub and LinkedIn test issuers, development mail, cross-application SSO, denial, recovery and sign-out were exercised. Connected Stack rejects shared user tokens.
 - Factory verifies one revision across GitLab, Jenkins, Nexus, Plane, MLflow and Argo CD. The most recent connected acceptance run verified build 8. Deployment stays manual. Factory and Stack use separate MLflow 3.19.0 and PostgreSQL installations. Skill registration, tool traces and isolated memory checks passed in both.
 - After a full stop and restart, 50 containers returned across two Podman engines with all 74 volumes preserved. A linked identity recovered the same view and receipt. A second operator could not read the view. All 29 published ports passed certificate checks across three interfaces and refused plaintext. See the [operations guide](docs/operations/platform.md).
@@ -12,7 +15,7 @@
 
 ## In progress
 
-The Identity and Platform branches are ready for review in that order. Merge and deployment decisions remain with the owners. Core, CLI, Court Research and Message Analysis are in design. HostUI contains synthetic examples for the two domain workflows.
+Review DevContainer first, Identity and the router next, the independent consumers in parallel and the parent last. Keep pinned commits reachable. The model gateway remains an optional deployment. Production model grants and cloud providers have not been enabled. Merge and deployment decisions remain with the owners. Core, CLI, Court Research and Message Analysis are in design. HostUI contains synthetic examples for the two domain workflows.
 
 ## Blockers and limits
 
