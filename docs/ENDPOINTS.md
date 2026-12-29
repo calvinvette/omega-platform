@@ -4,7 +4,7 @@ Use the certificate DNS name for every public connection. The parent [TLS relay]
 
 ## Identity and profile
 
-The Identity Caddy edge routes HTTPS on port 8443 to Keycloak. Use the issuer `https://<fqdn>:8443/realms/omega`. Browser clients use the advertised endpoints with their registered redirects and PKCE. The issuer and subject identify the account. See [Identity endpoints](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/ENDPOINTS.md).
+The Identity Caddy edge routes HTTPS on port 8443 to Keycloak. Use the issuer `https://<fqdn>:8443/realms/omega`. Browser clients use the advertised endpoints with their registered redirects and PKCE. The issuer and subject identify the account. See [Identity endpoints](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/ENDPOINTS.md).
 
 | Request | Access and result |
 | --- | --- |
@@ -16,7 +16,7 @@ On a connected installation port 8444 redirects to the registered Stack origin. 
 
 ## Optional model gateway
 
-The [router API](https://github.com/calvinvette/omega-llm-router/blob/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40/docs/ENDPOINTS.md) handles its own HTTPS on the operator's selected address, normally port 8446. Only the health probe is public. Send an approved access token or service key. Inference requires an authorized alias and a compatible API. A missing credential returns 401, an unavailable alias returns 403 and quota denial returns 429.
+The [router API](https://github.com/calvinvette/omega-llm-router/blob/160ccb375dfd42f7eaf65f7930e5a4aceb986d3b/docs/ENDPOINTS.md) handles its own HTTPS on the operator's selected address, normally port 8446. Only the health probe is public. Send an approved access token or service key. Inference requires an authorized alias and a compatible API. A missing credential returns 401, an unavailable alias returns 403 and quota denial returns 429.
 
 | Request | Purpose |
 | --- | --- |
@@ -30,7 +30,7 @@ The [workspace client](../DEVELOPER_QUICKSTART.md) starts a temporary process-lo
 
 ## HostUI and Stack
 
-The web gateway on port 3000 serves `omega-hostui` and the handlers in `omega-stack/deploy/tools/`. For the full API, see [HostUI requests](https://github.com/calvinvette/omega-hostui/blob/56f3eff00afdcd5a7d42926dd53628f1e4897244/docs/ENDPOINTS.md) and [Stack listeners and handlers](https://github.com/calvinvette/omega-stack/blob/024c3bf94b895fec2732f608c5f77afe0c3c9868/docs/ENDPOINTS.md).
+The web gateway on port 3000 serves `omega-hostui` and the handlers in `omega-stack/deploy/tools/`. For the full API, see [HostUI requests](https://github.com/calvinvette/omega-hostui/blob/0c60c819e0c46605e29669fb2c45766b30172809/docs/ENDPOINTS.md) and [Stack listeners and handlers](https://github.com/calvinvette/omega-stack/blob/3371fb952fd7c27f69ae3b73cde4ab105cf9911b/docs/ENDPOINTS.md).
 
 | Request | Access and result |
 | --- | --- |
@@ -45,7 +45,7 @@ Registration, renewals and unloads use private machine credentials. Never send t
 
 ## Factory Access
 
-`omega-factory/deploy/identity/server.py` handles the following routes on the private service behind port 8445. Use the Factory audience. See [Factory endpoints](https://github.com/calvinvette/omega-factory/blob/d1b52fe2b6a6c4e40ba64b641b848feb853c6831/docs/ENDPOINTS.md) for native maintenance interfaces.
+`omega-factory/deploy/identity/server.py` handles the following routes on the private service behind port 8445. Use the Factory audience. See [Factory endpoints](https://github.com/calvinvette/omega-factory/blob/8a6464d4107ab0b6f0295937ba9b5e074ec0b5a3/docs/ENDPOINTS.md) for native maintenance interfaces.
 
 | Request | Access and result |
 | --- | --- |

@@ -1,5 +1,10 @@
 # Platform changelog
 
+## 2026.12-dev.5 · Local development tools · 2026-12-29
+
+- Added [Gortex and Hindsight Local Memory](DEVELOPER_QUICKSTART.md#use-gortex-and-hindsight-local-memory) to every DevContainer. VS Code can discover both local servers and terminal agents can opt in per session.
+- Kept the approved Stack package and runtime settings unchanged. The rollback record restores all ten pins from the merged development baseline.
+
 ## 2026.12-dev.4 · Developer environment · 2026-12-29
 
 - Added [Omega DevContainer](https://github.com/calvinvette/omega-devcontainer/tree/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee) and [Omega LLM Router](https://github.com/calvinvette/omega-llm-router/tree/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40). The Platform and all ten projects include a development definition.

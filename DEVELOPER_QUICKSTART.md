@@ -1,6 +1,6 @@
 # Start developing on Omega Platform
 
-Open the Platform root in the [shared DevContainer](https://github.com/calvinvette/omega-devcontainer/blob/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee/docs/QUICKSTART-DEVELOPER.md) to work across repositories. Each project also supports a standalone clone. The [Platform development guide](docs/QUICKSTART-DEVELOPER.md) covers native builds, HostUI and the registered Stack solution.
+Open the Platform root in the [shared DevContainer](https://github.com/calvinvette/omega-devcontainer/blob/e955738ce2f5fa21df2b38bc9f498fbb68c29e6e/docs/QUICKSTART-DEVELOPER.md) to work across repositories. Each project also supports a standalone clone. The [Platform development guide](docs/QUICKSTART-DEVELOPER.md) covers native builds, HostUI and the registered Stack solution.
 
 ## Get the pinned workspace
 
@@ -9,7 +9,7 @@ Install Git and Docker or rootless Podman on the host. Use a full-history clone 
 ```sh
 git clone https://github.com/calvinvette/omega-platform.git
 cd omega-platform
-# During PR review only, run git switch feat/devcontainer-router here.
+# For a PR review, switch to the review branch here before updating submodules.
 git submodule update --init --recursive
 ```
 
@@ -40,6 +40,19 @@ Use `nvim` or `vim`. Try `gd` for a definition, `:checkhealth vim.lsp` in Neovim
 
 Run container builds and deployment checks on the host. The development definition does not mount an engine socket. Avoid reusing a host virtual environment inside a container with a different interpreter path.
 
+## Use Gortex and Hindsight Local Memory
+
+Rebuild an existing DevContainer to install the local tools. The Platform workspace shares one private volume across its submodules. Opening a separate standalone checkout creates a separate workspace. The host's Gortex daemon and memory files stay on the host.
+
+```sh
+gortex version
+agent-mem init
+agent-mem ingest --text 'Run the release audit from the Platform root.'
+agent-mem search --query 'release'
+```
+
+Review repository tracking before adding a new Gortex root. In VS Code use **MCP: List Servers** to review `gortex` and `hindsight`. After setting up the router, run `OMEGA_MCP=1 codex` inside the container to enable both for one terminal session. Substitute `copilot`, `claude`, `opencode` or `pi` as needed. Keep secrets out of notes. Tools run locally, but their results can become part of the prompt sent to your selected model. See [indexing, storage and client setup](https://github.com/calvinvette/omega-devcontainer/blob/e955738ce2f5fa21df2b38bc9f498fbb68c29e6e/docs/QUICKSTART-DEVELOPER.md#local-code-search-and-memory).
+
 ## Connect an approved model
 
 Ask the operator for the reachable HTTPS router address, Identity issuer and permitted alias. For a new installation, follow [router deployment](docs/DEPLOYMENT.md#optional-llm-router) first. The example uses a local route that supports all five CLIs. The values can be exported on the host before opening the workspace or in the container before login.
@@ -58,4 +71,4 @@ Use your own browser to approve the device code. For a scoped service key use `o
 
 Run `copilot`, `codex`, `claude`, `opencode` or `pi` in the shell. In either editor use `:Omega codex` or substitute another CLI. Use `omega-ai select` with a compatible alias and `omega-ai logout` to end local access. Vendor editor extensions have their own authentication and network paths. The bundled terminal launchers are the routed clients.
 
-Cloud routing stays off unless an operator explicitly enables it and grants `llm-cloud`. Local inference needs `llm-local`. Stack and Factory operator roles give no model access. See [protocol compatibility](https://github.com/calvinvette/omega-devcontainer/blob/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee/docs/QUICKSTART-DEVELOPER.md#authorize-terminal-agents) and the [verification plan](docs/TESTING_PLAN.md).
+Cloud routing stays off unless an operator explicitly enables it and grants `llm-cloud`. Local inference needs `llm-local`. Stack and Factory operator roles give no model access. See [protocol compatibility](https://github.com/calvinvette/omega-devcontainer/blob/e955738ce2f5fa21df2b38bc9f498fbb68c29e6e/docs/QUICKSTART-DEVELOPER.md#authorize-terminal-agents) and the [verification plan](docs/TESTING_PLAN.md).

@@ -34,7 +34,7 @@ The [gateway](../DEPLOYMENT.md#optional-llm-router) is a separate service. Its o
 | `factory-viewer` | Read the six checks for the Factory demonstration project |
 | `factory-operator` | Read checks and request a verification build for the current trusted revision |
 
-Run role administration from `omega-identity` on the deployment host. Select the intended private settings file first. For a production installation following the [runbook](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/INSTALLATION.md), use `export OMEGA_IDENTITY_CONFIG="$HOME/.config/omega-identity-production/settings.json"` in a dedicated shell. Confirm the mode, host and project before making changes. Keep the output of `make users` private.
+Run role administration from `omega-identity` on the deployment host. Select the intended private settings file first. For a production installation following the [runbook](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/INSTALLATION.md), use `export OMEGA_IDENTITY_CONFIG="$HOME/.config/omega-identity-production/settings.json"` in a dedicated shell. Confirm the mode, host and project before making changes. Keep the output of `make users` private.
 
 ```sh
 make users

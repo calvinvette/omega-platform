@@ -27,7 +27,7 @@ Replace the example name throughout. Use native Linux Podman with `pasta`, a com
 
 ## Start Identity
 
-The commands below create a development realm with local Google, GitHub and LinkedIn test providers and Mailpit. For real accounts, use the [Identity installation runbook](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/INSTALLATION.md) instead. It covers external certificates, provider callbacks, Gmail SMTP and application connections. `make init` creates development settings even when the directory name contains `production`.
+The commands below create a development realm with local Google, GitHub and LinkedIn test providers and Mailpit. For real accounts, use the [Identity installation runbook](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/INSTALLATION.md) instead. It covers external certificates, provider callbacks, Gmail SMTP and application connections. `make init` creates development settings even when the directory name contains `production`.
 
 ```sh
 make -C omega-identity init HOST="$TLS_HOST"
@@ -40,12 +40,12 @@ make -C omega-identity up
 curl --fail --silent --show-error "https://${TLS_HOST}:8443/realms/omega/.well-known/openid-configuration" >/dev/null
 ```
 
-Keep production and development databases, credentials and volumes separate. A different public issuer changes the identity key. Review migration and take a [verified backup](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/BACKUP-RESTORE.md) before changing an existing realm.
+Keep production and development databases, credentials and volumes separate. A different public issuer changes the identity key. Review migration and take a [verified backup](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/BACKUP-RESTORE.md) before changing an existing realm.
 
 ## Prepare the two applications privately
 
-- Follow [Stack deployment](https://github.com/calvinvette/omega-stack/blob/024c3bf94b895fec2732f608c5f77afe0c3c9868/docs/DEPLOYMENT.md). Set `STACK_BIND_ADDRESS=127.0.0.1`. Use the certificate name for both advertised Kafka hosts, the MLflow allowlist and external sharing URLs. Retain private broker addresses. Provision the reviewed Stack digest as described in [release activation](../releases/README.md#activate-an-existing-development-stack). Build both the pipeline and the gateway using the pinned HostUI sibling. Start the private Stack with `make -C omega-stack dev` on a fresh host. Confirm initialization jobs and service health.
-- Follow [Factory deployment](https://github.com/calvinvette/omega-factory/blob/d1b52fe2b6a6c4e40ba64b641b848feb853c6831/docs/DEPLOYMENT.md). Keep `BIND_HOST=127.0.0.1`, select the same `PUBLIC_HOST` and configure HTTPS URLs. On a fresh installation run `make -C omega-factory dev` with the Factory prerequisites installed. Factory owns its PostgreSQL, MLflow, CI credentials and repositories. Never point it at Stack data. Native tool accounts remain separate from the Factory Access portal.
+- Follow [Stack deployment](https://github.com/calvinvette/omega-stack/blob/3371fb952fd7c27f69ae3b73cde4ab105cf9911b/docs/DEPLOYMENT.md). Set `STACK_BIND_ADDRESS=127.0.0.1`. Use the certificate name for both advertised Kafka hosts, the MLflow allowlist and external sharing URLs. Retain private broker addresses. Provision the reviewed Stack digest as described in [release activation](../releases/README.md#activate-an-existing-development-stack). Build both the pipeline and the gateway using the pinned HostUI sibling. Start the private Stack with `make -C omega-stack dev` on a fresh host. Confirm initialization jobs and service health.
+- Follow [Factory deployment](https://github.com/calvinvette/omega-factory/blob/8a6464d4107ab0b6f0295937ba9b5e074ec0b5a3/docs/DEPLOYMENT.md). Keep `BIND_HOST=127.0.0.1`, select the same `PUBLIC_HOST` and configure HTTPS URLs. On a fresh installation run `make -C omega-factory dev` with the Factory prerequisites installed. Factory owns its PostgreSQL, MLflow, CI credentials and repositories. Never point it at Stack data. Native tool accounts remain separate from the Factory Access portal.
 
 ## Install client credentials and open the routes
 
@@ -68,9 +68,9 @@ Follow [account setup](operations/platform.md#create-one-identity-and-grant-acce
 
 ## Optional LLM Router
 
-The development image works without model access. The router runs independently of Stack and Factory. Follow the [private policy and local setup](https://github.com/calvinvette/omega-llm-router/blob/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40/docs/QUICKSTART-DEVELOPER.md) and [router deployment guide](https://github.com/calvinvette/omega-llm-router/blob/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40/docs/DEPLOYMENT.md) on the intended gateway host. Its own HTTPS listener defaults to loopback port 8446. Use an externally managed full chain and matching key for a reachable interface. Recreate the gateway when its certificate files rotate. Keep raw model listeners private.
+The development image works without model access. The router runs independently of Stack and Factory. Follow the [private policy and local setup](https://github.com/calvinvette/omega-llm-router/blob/160ccb375dfd42f7eaf65f7930e5a4aceb986d3b/docs/QUICKSTART-DEVELOPER.md) and [router deployment guide](https://github.com/calvinvette/omega-llm-router/blob/160ccb375dfd42f7eaf65f7930e5a4aceb986d3b/docs/DEPLOYMENT.md) on the intended gateway host. Its own HTTPS listener defaults to loopback port 8446. Use an externally managed full chain and matching key for a reachable interface. Recreate the gateway when its certificate files rotate. Keep raw model listeners private.
 
-For interactive users, select and back up the intended realm and follow the [Identity client setup](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/DEPLOYMENT.md#optional-model-access). The opt-in reconciliation provisions the public device client and private introspection credential. Verify the UUID before granting `llm-local`. Cloud models additionally require an explicit gateway policy and their own `llm-cloud` grant. Preserve the router's SQLite state across replacements. Verify a real completion and an unauthorized request after deployment. Use the [developer login steps](../DEVELOPER_QUICKSTART.md#connect-an-approved-model) from a separate client.
+For interactive users, select and back up the intended realm and follow the [Identity client setup](https://github.com/calvinvette/omega-identity/blob/015e2565d3f7587fa5ed2103904cb4d9813b5661/docs/DEPLOYMENT.md#optional-model-access). The opt-in reconciliation provisions the public device client and private introspection credential. Verify the UUID before granting `llm-local`. Cloud models additionally require an explicit gateway policy and their own `llm-cloud` grant. Preserve the router's SQLite state across replacements. Verify a real completion and an unauthorized request after deployment. Use the [developer login steps](../DEVELOPER_QUICKSTART.md#connect-an-approved-model) from a separate client.
 
 ## Optional HostUI preview
 
