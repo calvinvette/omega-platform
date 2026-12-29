@@ -5,6 +5,12 @@
 - Preserve unrelated files and private deployment state. Give detached submodule work a branch before publishing. Publish each component first, check its remote revision, then stage the parent gitlinks and `releases/compatibility.json` together. Record prior approvals and any submodules absent from the rollback target.
 - Verify a fresh full-history recursive clone with `python3 -B releases/verify.py` and the [test plan](docs/TESTING_PLAN.md). Check the staged documentation links, Mermaid sources and matching PNGs. Exercise images from a restrictive checkout so non-root containers can read the packaged code without loosening permissions on secrets.
 
+## Shared development environment
+
+- Change the toolchain, editor setup and agent launchers in `omega-devcontainer`. Publish that reviewed revision first, then use `scripts/render.py` from that project to regenerate the managed pair for each consumer. Review drift before `--replace` and run `python3 -B tests/acceptance/test_devcontainer.py -v` at the Platform root.
+- Keep Node 26 aligned with the release manifest. Use a separate volume per workspace. Keep private skills, provider keys and user profiles out of the image, source tree and CI. Use only synthetic prompts and disposable accounts in automated checks.
+- Route the bundled terminal clients through `omega-llm-router`. Cloud access requires explicit enablement and a separate grant. A local failure must never silently send prompts to a cloud service. Verify the actual response stream in addition to model discovery.
+
 ## Working on Omega Platform containers
 
 - Run platform services in containers. Preserve each project's engine, data volumes and private service network. Stack can use a Podman machine while Factory and Identity use native rootless Podman. Check the selected engine before changing a running installation.

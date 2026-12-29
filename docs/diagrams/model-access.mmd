@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor Developer
+    participant Workspace as DevContainer<br/>omega-ai
+    participant Identity as Omega Identity
+    participant Router as LLM Router
+    participant Budget as SQLite
+    participant Provider as Selected model
+    Developer->>Workspace: Sign in and select an alias
+    Workspace->>Identity: Request device code for omega-llm-cli
+    Developer->>Identity: Authorize in browser
+    Identity-->>Workspace: Issue scoped tokens on polling
+    Workspace->>Router: Discover models over HTTPS
+    Router->>Identity: Introspect token for omega-llm-router
+    Identity-->>Router: Active UUID and scoped roles
+    Router-->>Workspace: Permitted APIs and output ceilings
+    Developer->>Workspace: Start one of five terminal clients
+    Workspace->>Router: Relay selected alias through local ticket bridge
+    Router->>Router: Authenticate again and check role and protocol
+    Router->>Budget: Reserve one request and its output ceiling
+    alt Limit reached
+        Router-->>Workspace: 429 with Retry-After
+    else Reservation granted
+        Router->>Provider: Use the configured model and upstream credential
+        Provider-->>Router: JSON, stream or failure
+        Router-->>Workspace: Relay response or sanitized error
+    end
+    Workspace-->>Developer: Display the result

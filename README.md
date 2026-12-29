@@ -2,9 +2,11 @@
 
 Omega is an open-source workspace for reviewing documents, data and related events. The first two planned solutions let analysts trace a court search back to its source records and review communications on a synchronized timeline. HostUI demonstrates those workflows with synthetic fixtures.
 
-The [2026.12-dev.2 checkpoint](releases/README.md) connects HostUI to the registered Stack pipeline. It includes reusable components, saved views and a Kafka-backed inbox. Keycloak provides one account across HostUI, Stack and Factory Access. Factory runs its own CI/CD tools, MLflow and PostgreSQL. The [operations guide](docs/operations/platform.md) covers roles, ports, external certificates and restarts.
+The [2026.12-dev.4 checkpoint](releases/README.md) connects HostUI to the registered Stack pipeline. It includes reusable components, saved views and a Kafka-backed inbox. Keycloak provides one account across HostUI, Stack and Factory Access. The [Identity installation guide](https://github.com/calvinvette/omega-identity/blob/f9eb9ef89796502aafa7cf0c4d264a52ba6121ae/docs/INSTALLATION.md) covers local testing, Google, GitHub, LinkedIn and SMTP. Factory runs its own CI/CD tools, MLflow and PostgreSQL. The [operations guide](docs/operations/platform.md) covers roles, ports, external certificates and restarts.
 
-[Developer quickstart](docs/QUICKSTART-DEVELOPER.md) · [Code atlas and eight project maps](docs/CODE_ATLAS.md) · [Deployment](docs/DEPLOYMENT.md) · [Endpoints](docs/ENDPOINTS.md) · [Testing](docs/TESTING_PLAN.md) · [Progress](PROGRESS.md) · [Changelog](CHANGELOG.md)
+[Open the DevContainer](DEVELOPER_QUICKSTART.md) · [Developer quickstart](docs/QUICKSTART-DEVELOPER.md) · [Code atlas and ten project maps](docs/CODE_ATLAS.md) · [Deployment](docs/DEPLOYMENT.md) · [Endpoints](docs/ENDPOINTS.md) · [Testing](docs/TESTING_PLAN.md) · [Progress](PROGRESS.md) · [Changelog](CHANGELOG.md)
+
+Every checkout includes a [shared development environment](DEVELOPER_QUICKSTART.md) with Node 26, Python and uv, tmux, Vim, Neovim and five terminal coding tools. The [LLM Router](docs/DEPLOYMENT.md#optional-llm-router) authorizes local and opt-in cloud models with separate grants and per-user quotas. Editing and builds work without a model server.
 
 ## Start here
 
@@ -14,9 +16,9 @@ The [2026.12-dev.2 checkpoint](releases/README.md) connects HostUI to the regist
 
 ## Repository map
 
-The repository links open each project's default branch. A recursive checkout uses the eight [pinned revisions](releases/compatibility.json). Core, CLI and the two independent domain solutions are still in design.
+The repository links open each project's default branch. A recursive checkout uses the ten [pinned revisions](releases/compatibility.json). Core, CLI and the two independent domain solutions are still in design.
 
-| Project | Responsibility | Planning documents |
+| Project | Responsibility | Planning and development guides |
 |---|---|---|
 | [Stack](https://github.com/calvinvette/omega-stack) | Data services, analysis, processing and the registered pipeline solution | [Stack specification and build plan](docs/specs/spec-omega-platform/stack.md) |
 | [Core](https://github.com/calvinvette/omega-core) | Policy, authorized discovery, Notifications Hub and pipeline state | [Spec](https://github.com/calvinvette/omega-core/blob/main/SPEC.md) · [Plan](https://github.com/calvinvette/omega-core/blob/main/docs/superpowers/plans/2026-12-20-omega-core.md) |
@@ -24,6 +26,8 @@ The repository links open each project's default branch. A recursive checkout us
 | [CLI](https://github.com/calvinvette/omega-cli) | Scriptable operations and watch console | [Spec](https://github.com/calvinvette/omega-cli/blob/main/SPEC.md) · [Plan](https://github.com/calvinvette/omega-cli/blob/main/docs/superpowers/plans/2026-12-20-omega-cli.md) |
 | [Factory](https://github.com/calvinvette/omega-factory) | Engineering environments, review and human release controls | [Spec](https://github.com/calvinvette/omega-factory/blob/main/SPEC.md) · [Plan](https://github.com/calvinvette/omega-factory/blob/main/docs/superpowers/plans/2026-12-20-omega-factory.md) |
 | [Identity](https://github.com/calvinvette/omega-identity) | Keycloak, linked accounts, two-factor authentication and project roles | [Identity specification](docs/specs/omega-identity.md) |
+| [DevContainer](https://github.com/calvinvette/omega-devcontainer) | Shared toolchain, terminal coding agents, editors and consumer templates | [Workspace quickstart](DEVELOPER_QUICKSTART.md) · [Rollout](https://github.com/calvinvette/omega-devcontainer/blob/171e5f1ffa6735daf6f1fa29e41bd7956bed37ee/docs/DEPLOYMENT.md) |
+| [LLM Router](https://github.com/calvinvette/omega-llm-router) | Model aliases, Identity roles, UUID quotas and local or opt-in cloud inference | [Deployment](docs/DEPLOYMENT.md#optional-llm-router) · [API](https://github.com/calvinvette/omega-llm-router/blob/7158efc8c5b7225ba84fcf2237d8ca8f81dc6a40/docs/ENDPOINTS.md) |
 | [Court Research](https://github.com/calvinvette/omega-court-research) | Search coverage, evidence provenance and case review | [Spec](https://github.com/calvinvette/omega-court-research/blob/main/SPEC.md) · [Plan](https://github.com/calvinvette/omega-court-research/blob/main/docs/superpowers/plans/2026-12-20-omega-court-research.md) |
 | [Message Analysis](https://github.com/calvinvette/omega-message-analysis) | Participant filters, conversation replay and authorized links | [Spec](https://github.com/calvinvette/omega-message-analysis/blob/main/SPEC.md) · [Plan](https://github.com/calvinvette/omega-message-analysis/blob/main/docs/superpowers/plans/2026-12-20-omega-message-analysis.md) |
 
@@ -38,4 +42,4 @@ python3 -B releases/verify.py
 
 For an existing clone with clean component checkouts, run `git submodule update --init --recursive` to use the selected parent revision. Publish component commits before updating their parent pins. Keep credentials, local profiles, evidence, research exports and private configuration outside public Git history.
 
-The [initial prompt](Omega%20Platform%20-%20Initial%20Prompt.md) records the broader vision. The parent, Identity and the six other new projects use the [MIT license](LICENSE). Existing repositories, third-party packages and data retain their own terms.
+The [initial prompt](Omega%20Platform%20-%20Initial%20Prompt.md) records the broader vision. The parent, DevContainer, LLM Router, Identity and the six other new projects use the [MIT license](LICENSE). Existing repositories, third-party packages and data retain their own terms.

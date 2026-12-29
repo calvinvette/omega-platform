@@ -2,7 +2,9 @@ flowchart LR
     root[omega-platform]:::root --> release[Release and configuration]:::group
     root --> check[Integration checks]:::group
     root --> net[External TLS]:::group
-    root --> repos[Eight gitlinks]:::group
+    root --> repos[Ten gitlinks]:::group
+    repos --> tools[DevContainer · LLM Router]:::live
+    check --> agents[Consumer pins · device login<br/>Five routed terminal clients]:::file
     release --> pins[.gitmodules<br/>releases/compatibility.json]:::file
     release --> scripts[releases/verify.py<br/>releases/configure.py]:::file
     check --> tests[tests/acceptance<br/>integration.yml]:::file
